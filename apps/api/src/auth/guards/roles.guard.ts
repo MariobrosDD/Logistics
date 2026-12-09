@@ -1,4 +1,4 @@
-import { AuthUser, UserRole } from '@logistica/shared';
+import { AuthUser, UserRole } from '@logistics/shared';
 import {
   CanActivate,
   ExecutionContext,
@@ -23,7 +23,9 @@ export class RolesGuard implements CanActivate {
 
     const user: AuthUser | undefined = context.switchToHttp().getRequest().user;
     if (!user || !roles.includes(user.role)) {
-      throw new ForbiddenException('No tienes permiso para esta acción');
+      throw new ForbiddenException(
+        'You do not have permission for this action',
+      );
     }
     return true;
   }

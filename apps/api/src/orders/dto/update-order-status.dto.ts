@@ -1,4 +1,4 @@
-import { OrderStatus } from '@logistica/shared';
+import { OrderStatus } from '@logistics/shared';
 import { Type } from 'class-transformer';
 import { IsEnum, IsOptional, ValidateNested } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
@@ -14,7 +14,7 @@ export class UpdateOrderStatusDto {
   status: OrderStatus;
 
   @ApiPropertyOptional({
-    description: 'Dónde está el repartidor al hacer el cambio.',
+    description: 'Where the driver is when making the change.',
   })
   @IsOptional()
   @ValidateNested()

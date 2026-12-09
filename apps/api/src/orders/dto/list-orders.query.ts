@@ -1,4 +1,4 @@
-import { OrderStatus } from '@logistica/shared';
+import { OrderStatus } from '@logistics/shared';
 import { Type } from 'class-transformer';
 import { IsEnum, IsInt, IsOptional, Max, Min } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';

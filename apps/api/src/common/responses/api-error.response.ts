@@ -6,7 +6,7 @@ export class ApiErrorResponse {
 
   @ApiProperty({
     oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }],
-    example: ['El email no es válido'],
+    example: ['The email is not valid'],
   })
   message: string | string[];
 

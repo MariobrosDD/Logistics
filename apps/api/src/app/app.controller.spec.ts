@@ -12,7 +12,7 @@ describe('AppController', () => {
     }).compile();
   });
 
-  it('responde el estado de salud', () => {
+  it('returns the health status', () => {
     const controller = app.get<AppController>(AppController);
     expect(controller.getHealth()).toEqual({ status: 'ok' });
   });

@@ -8,7 +8,7 @@ import {
   Page,
   TrackingView,
   UserRole,
-} from '@logistica/shared';
+} from '@logistics/shared';
 import {
   BadRequestException,
   ConflictException,
@@ -30,7 +30,7 @@ import { OrderEvent } from './order-event.entity';
 import { toOrderDetail, toOrderView, toTrackingView } from './order-view';
 import { Order } from './order.entity';
 
-const ORDER_NOT_FOUND = 'Pedido no encontrado';
+const ORDER_NOT_FOUND = 'Order not found';
 const CODE_ATTEMPTS = 3;
 
 @Injectable()
@@ -123,7 +123,7 @@ export class OrdersService {
       const order = await this.lockOrder(manager, user, id);
       if (!canAssign(order.status)) {
         throw new ConflictException(
-          `No se puede asignar un pedido en estado ${order.status}`,
+          `An order in status ${order.status} cannot be assigned`,
         );
       }
       if (order.driverId === dto.driverId) {
@@ -140,7 +140,7 @@ export class OrdersService {
       });
       if (!driver) {
         throw new BadRequestException(
-          'El repartidor no existe en tu organización',
+          'The driver does not exist in your organization',
         );
       }
 
@@ -168,8 +168,8 @@ export class OrdersService {
       if (!allowed.includes(dto.status)) {
         throw new ConflictException(
           allowed.length
-            ? `Desde ${order.status} solo se puede pasar a: ${allowed.join(', ')}`
-            : `El pedido está en estado final ${order.status}`,
+            ? `From ${order.status} it can only move to: ${allowed.join(', ')}`
+            : `The order is in the final status ${order.status}`,
         );
       }
 

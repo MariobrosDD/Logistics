@@ -1,13 +1,13 @@
 import { generateOrderCode, generateTrackingToken } from './order-codes';
 
-describe('códigos de pedido', () => {
-  it('genera códigos legibles sin caracteres ambiguos', () => {
+describe('order codes', () => {
+  it('generates readable codes without ambiguous characters', () => {
     for (let i = 0; i < 200; i++) {
-      expect(generateOrderCode()).toMatch(/^PED-[A-HJ-NP-Z2-9]{8}$/);
+      expect(generateOrderCode()).toMatch(/^ORD-[A-HJ-NP-Z2-9]{8}$/);
     }
   });
 
-  it('genera tokens de seguimiento largos y únicos', () => {
+  it('generates long, unique tracking tokens', () => {
     const tokens = new Set(Array.from({ length: 500 }, generateTrackingToken));
     expect(tokens.size).toBe(500);
     for (const token of tokens) {

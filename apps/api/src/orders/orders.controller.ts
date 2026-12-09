@@ -4,7 +4,7 @@ import {
   OrderView,
   Page,
   UserRole,
-} from '@logistica/shared';
+} from '@logistics/shared';
 import {
   Body,
   Controller,
@@ -38,9 +38,9 @@ import {
 } from './responses/order.response';
 
 const OrderId = () =>
-  ApiParam({ name: 'id', format: 'uuid', description: 'Id del pedido.' });
+  ApiParam({ name: 'id', format: 'uuid', description: 'Order id.' });
 
-@ApiTags('Pedidos')
+@ApiTags('Orders')
 @Authenticated()
 @Controller('orders')
 export class OrdersController {
@@ -49,9 +49,9 @@ export class OrdersController {
   @Post()
   @Roles(UserRole.Admin, UserRole.Operator)
   @ApiOperation({
-    summary: 'Crear un pedido',
+    summary: 'Create an order',
     description:
-      'El pedido nace en estado CREADO, con un código PED-… y un token de seguimiento público.',
+      'The order starts in the CREATED state, with an ORD-… code and a public tracking token.',
   })
   @ApiCreatedResponse({ type: OrderDetailResponse })
   @ApiErrors(400)
@@ -64,9 +64,9 @@ export class OrdersController {
 
   @Get()
   @ApiOperation({
-    summary: 'Listar pedidos',
+    summary: 'List orders',
     description:
-      'Paginado y del más reciente al más antiguo. Un repartidor solo ve los pedidos asignados a él.',
+      'Paginated, newest first. A driver only sees the orders assigned to them.',
   })
   @ApiOkResponse({ type: OrderPageResponse })
   @ApiErrors(400)
@@ -79,7 +79,7 @@ export class OrdersController {
 
   @Get(':id')
   @OrderId()
-  @ApiOperation({ summary: 'Ver un pedido con su historial' })
+  @ApiOperation({ summary: 'Get an order with its history' })
   @ApiOkResponse({ type: OrderDetailResponse })
   @ApiErrors(400, 404)
   findOne(
@@ -94,15 +94,15 @@ export class OrdersController {
   @Roles(UserRole.Admin, UserRole.Operator)
   @OrderId()
   @ApiOperation({
-    summary: 'Asignar o reasignar repartidor',
+    summary: 'Assign or reassign a driver',
     description:
-      'Solo mientras el pedido está CREADO o ASIGNADO. El repartidor tiene que ser de la misma organización y estar activo.',
+      'Only while the order is CREATED or ASSIGNED. The driver must belong to the same organization and be active.',
   })
   @ApiOkResponse({ type: OrderDetailResponse })
   @ApiErrors(
     400,
-    [404, 'El pedido o el repartidor no existen en tu organización.'],
-    [409, 'El pedido ya no admite cambios de repartidor.'],
+    [404, 'The order or the driver does not exist in your organization.'],
+    [409, 'The order no longer allows driver changes.'],
   )
   assign(
     @CurrentUser() user: AuthUser,
@@ -115,20 +115,20 @@ export class OrdersController {
   @Patch(':id/status')
   @OrderId()
   @ApiOperation({
-    summary: 'Cambiar el estado',
+    summary: 'Change the status',
     description: [
-      'Recorrido normal: CREADO → ASIGNADO → RETIRADO → EN_CAMINO → ENTREGADO.',
+      'Normal path: CREATED → ASSIGNED → PICKED_UP → ON_THE_WAY → DELIVERED.',
       '',
-      'Desde RETIRADO o EN_CAMINO se puede marcar FALLIDO, y se puede CANCELAR en cualquier momento antes de terminar.',
-      'ENTREGADO, FALLIDO y CANCELADO son finales.',
+      'From PICKED_UP or ON_THE_WAY it can be marked FAILED, and it can be CANCELLED at any time before it ends.',
+      'DELIVERED, FAILED and CANCELLED are final.',
       '',
-      'Un repartidor solo puede mover sus propios pedidos y no puede cancelarlos.',
+      'A driver can only move their own orders and cannot cancel them.',
     ].join('\n'),
   })
   @ApiOkResponse({ type: OrderDetailResponse })
   @ApiErrors(400, 404, [
     409,
-    'El estado actual del pedido o tu rol no permiten ese cambio. El mensaje indica a qué estados se puede pasar.',
+    'The current order status or your role does not allow that change. The message lists the allowed target states.',
   ])
   updateStatus(
     @CurrentUser() user: AuthUser,

@@ -5,10 +5,10 @@ import {
   isFinalStatus,
   OrderStatus,
   UserRole,
-} from '@logistica/shared';
+} from '@logistics/shared';
 
-describe('máquina de estados de pedidos', () => {
-  it('sigue el recorrido normal de una entrega', () => {
+describe('order state machine', () => {
+  it('follows the normal delivery path', () => {
     expect(canTransition(OrderStatus.Created, OrderStatus.Assigned)).toBe(true);
     expect(canTransition(OrderStatus.Assigned, OrderStatus.PickedUp)).toBe(
       true,
@@ -21,7 +21,7 @@ describe('máquina de estados de pedidos', () => {
     );
   });
 
-  it('no permite saltear etapas', () => {
+  it('does not allow skipping steps', () => {
     expect(canTransition(OrderStatus.Created, OrderStatus.Delivered)).toBe(
       false,
     );
@@ -30,7 +30,7 @@ describe('máquina de estados de pedidos', () => {
     );
   });
 
-  it('no permite salir de un estado final', () => {
+  it('does not allow leaving a final state', () => {
     for (const status of [
       OrderStatus.Delivered,
       OrderStatus.Failed,
@@ -41,13 +41,13 @@ describe('máquina de estados de pedidos', () => {
     }
   });
 
-  it('permite reasignar solo antes del retiro', () => {
+  it('allows reassigning only before pickup', () => {
     expect(canAssign(OrderStatus.Created)).toBe(true);
     expect(canAssign(OrderStatus.Assigned)).toBe(true);
     expect(canAssign(OrderStatus.PickedUp)).toBe(false);
   });
 
-  it('el repartidor no puede cancelar', () => {
+  it('the driver cannot cancel', () => {
     expect(allowedTargetsFor(UserRole.Driver, OrderStatus.Assigned)).toEqual([
       OrderStatus.PickedUp,
     ]);
@@ -57,13 +57,13 @@ describe('máquina de estados de pedidos', () => {
     ]);
   });
 
-  it('el operador puede cancelar un pedido en curso', () => {
+  it('the operator can cancel an order in progress', () => {
     expect(
       allowedTargetsFor(UserRole.Operator, OrderStatus.OnTheWay),
     ).toContain(OrderStatus.Cancelled);
   });
 
-  it('la asignación no se hace por cambio de estado', () => {
+  it('assignment is not done through a status change', () => {
     expect(allowedTargetsFor(UserRole.Admin, OrderStatus.Created)).toEqual([
       OrderStatus.Cancelled,
     ]);

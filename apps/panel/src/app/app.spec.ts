@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { App } from './app';
 
 describe('App', () => {
-  it('renderiza el contenedor de rutas', async () => {
+  it('renders the router outlet', async () => {
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter([])],

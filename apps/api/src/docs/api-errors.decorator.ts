@@ -5,11 +5,11 @@ import { ApiErrorResponse } from '../common/responses/api-error.response';
 export type ErrorStatus = 400 | 401 | 403 | 404 | 409;
 
 const DEFAULT_DESCRIPTIONS: Record<ErrorStatus, string> = {
-  400: 'Los datos enviados no son válidos.',
-  401: 'Falta el token o ya no es válido.',
-  403: 'Tu rol no permite esta acción.',
-  404: 'No existe o no pertenece a tu organización.',
-  409: 'La operación choca con el estado actual.',
+  400: 'The submitted data is not valid.',
+  401: 'The token is missing or no longer valid.',
+  403: 'Your role does not allow this action.',
+  404: 'It does not exist or does not belong to your organization.',
+  409: 'The operation conflicts with the current state.',
 };
 
 export const ApiErrors = (

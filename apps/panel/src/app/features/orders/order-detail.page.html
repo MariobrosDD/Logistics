@@ -5,13 +5,13 @@
       <span class="code">{{ o.code }}</span>
       <panel-status-badge [status]="o.status" />
     </h1>
-    <p>Creado {{ o.createdAt | timeAgo }}</p>
+    <p>Created {{ o.createdAt | timeAgo }}</p>
     } @else {
-    <h1>Pedido</h1>
-    <p>{{ loading() ? 'Cargando…' : '' }}</p>
+    <h1>Order</h1>
+    <p>{{ loading() ? 'Loading…' : '' }}</p>
     }
   </div>
-  <a class="btn" routerLink="/pedidos">Volver a pedidos</a>
+  <a class="btn" routerLink="/orders">Back to orders</a>
 </div>
 
 @if (error()) {
@@ -22,30 +22,30 @@
 <div class="layout">
   <div class="column">
     <section class="card block">
-      <h2>Entrega</h2>
+      <h2>Delivery</h2>
       <dl>
-        <dt>Destinatario</dt>
+        <dt>Recipient</dt>
         <dd>{{ o.recipientName }}</dd>
-        <dt>Teléfono</dt>
+        <dt>Phone</dt>
         <dd>
           <a [href]="'tel:' + o.recipientPhone">{{ o.recipientPhone }}</a>
         </dd>
-        <dt>Retiro</dt>
+        <dt>Pickup</dt>
         <dd>{{ o.pickup.address }}</dd>
-        <dt>Entrega</dt>
+        <dt>Drop-off</dt>
         <dd>{{ o.dropoff.address }}</dd>
         @if (o.instructions) {
-        <dt>Instrucciones</dt>
+        <dt>Instructions</dt>
         <dd>{{ o.instructions }}</dd>
         } @if (o.deliveredAt) {
-        <dt>Entregado</dt>
+        <dt>Delivered</dt>
         <dd>{{ o.deliveredAt | dateTime }}</dd>
         }
       </dl>
     </section>
 
     <section class="card block">
-      <h2>Repartidor</h2>
+      <h2>Driver</h2>
       @if (o.driver) {
       <div class="driver">
         <span class="avatar">{{ o.driver.fullName.charAt(0) }}</span>
@@ -53,20 +53,20 @@
           <strong>{{ o.driver.fullName }}</strong>
           <small class="muted">
             {{ vehicleLabels[o.driver.vehicleType] }} @if (o.assignedAt) { ·
-            asignado {{ o.assignedAt | timeAgo }} }
+            assigned {{ o.assignedAt | timeAgo }} }
           </small>
         </div>
       </div>
       } @else {
-      <p class="muted">Todavía no tiene repartidor.</p>
+      <p class="muted">No driver yet.</p>
       } @if (assignable()) {
       <div class="assign">
         <select
           [ngModel]="selectedDriver()"
           (ngModelChange)="selectedDriver.set($event)"
-          aria-label="Repartidor"
+          aria-label="Driver"
         >
-          <option value="" disabled>Elegir repartidor…</option>
+          <option value="" disabled>Choose a driver…</option>
           @for (driver of drivers(); track driver.id) {
           <option [value]="driver.id">
             {{ driver.fullName }} · {{ vehicleLabels[driver.vehicleType] }} · {{
@@ -80,7 +80,7 @@
           [disabled]="busy() || !selectedDriver() || selectedDriver() === o.driver?.id"
           (click)="assign()"
         >
-          {{ o.driver ? 'Reasignar' : 'Asignar' }}
+          {{ o.driver ? 'Reassign' : 'Assign' }}
         </button>
       </div>
       }
@@ -88,7 +88,7 @@
 
     @if (actions().length) {
     <section class="card block">
-      <h2>Acciones</h2>
+      <h2>Actions</h2>
       <div class="actions">
         @for (action of actions(); track action.status) {
         <button
@@ -106,7 +106,7 @@
     }
 
     <section class="card block">
-      <h2>Historial</h2>
+      <h2>History</h2>
       <ol class="timeline">
         @for (event of o.events; track event.id) {
         <li>

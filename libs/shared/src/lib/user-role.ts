@@ -1,5 +1,5 @@
 export enum UserRole {
   Admin = 'ADMIN',
-  Operator = 'OPERADOR',
-  Driver = 'REPARTIDOR',
+  Operator = 'OPERATOR',
+  Driver = 'DRIVER',
 }

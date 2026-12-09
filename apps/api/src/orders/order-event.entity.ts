@@ -1,4 +1,4 @@
-import { OrderStatus } from '@logistica/shared';
+import { OrderStatus } from '@logistics/shared';
 import {
   Column,
   CreateDateColumn,

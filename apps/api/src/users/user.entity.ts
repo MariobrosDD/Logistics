@@ -1,4 +1,4 @@
-import { UserRole } from '@logistica/shared';
+import { UserRole } from '@logistics/shared';
 import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 import { BaseEntity } from '../common/entities/base.entity';
 import { Organization } from '../organizations/organization.entity';

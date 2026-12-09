@@ -1,16 +1,16 @@
 <div class="page-header">
   <div>
-    <h1>Pedidos</h1>
+    <h1>Orders</h1>
     <p>
-      @if (result(); as r) { {{ r.total }} {{ r.total === 1 ? 'pedido' :
-      'pedidos' }} } @else { Cargando… }
+      @if (result(); as r) { {{ r.total }} {{ r.total === 1 ? 'order' : 'orders'
+      }} } @else { Loading… }
     </p>
   </div>
   <div class="actions">
     <button type="button" class="btn" (click)="load()" [disabled]="loading()">
-      Actualizar
+      Refresh
     </button>
-    <a class="btn primary" routerLink="/pedidos/nuevo">Nuevo pedido</a>
+    <a class="btn primary" routerLink="/orders/new">New order</a>
   </div>
 </div>
 
@@ -35,17 +35,17 @@
 <div class="layout">
   <section class="card list" [class.loading]="loading()">
     @if (result(); as r) { @if (r.items.length === 0) {
-    <p class="empty">No hay pedidos con este filtro.</p>
+    <p class="empty">No orders match this filter.</p>
     } @else {
     <table>
       <thead>
         <tr>
-          <th>Código</th>
-          <th>Destinatario</th>
-          <th>Entrega</th>
-          <th>Estado</th>
-          <th>Repartidor</th>
-          <th>Creado</th>
+          <th>Code</th>
+          <th>Recipient</th>
+          <th>Drop-off</th>
+          <th>Status</th>
+          <th>Driver</th>
+          <th>Created</th>
         </tr>
       </thead>
       <tbody>
@@ -57,14 +57,14 @@
           [class.highlight]="hovered() === order.id"
         >
           <td class="code">
-            <a [routerLink]="['/pedidos', order.id]">{{ order.code }}</a>
+            <a [routerLink]="['/orders', order.id]">{{ order.code }}</a>
           </td>
           <td>{{ order.recipientName }}</td>
           <td class="address">{{ order.dropoff.address }}</td>
           <td><panel-status-badge [status]="order.status" /></td>
           <td>
             @if (order.driver) { {{ order.driver.fullName }} } @else {
-            <span class="muted">Sin asignar</span>
+            <span class="muted">Unassigned</span>
             }
           </td>
           <td class="muted">{{ order.createdAt | timeAgo }}</td>
@@ -81,20 +81,20 @@
         [disabled]="page() === 1 || loading()"
         (click)="goToPage(page() - 1)"
       >
-        Anterior
+        Previous
       </button>
-      <span>Página {{ page() }} de {{ totalPages() }}</span>
+      <span>Page {{ page() }} of {{ totalPages() }}</span>
       <button
         type="button"
         class="btn"
         [disabled]="page() === totalPages() || loading()"
         (click)="goToPage(page() + 1)"
       >
-        Siguiente
+        Next
       </button>
     </div>
     } } } @else if (loading()) {
-    <p class="empty">Cargando pedidos…</p>
+    <p class="empty">Loading orders…</p>
     }
   </section>
 
@@ -105,10 +105,10 @@
       (markerClick)="open($event)"
     />
     <div class="legend">
-      <span><i class="dot vehicle"></i>Repartidor</span>
-      <span><i class="dot" style="background: #64748b"></i>Sin asignar</span>
-      <span><i class="dot" style="background: #7c3aed"></i>En camino</span>
-      <span><i class="dot" style="background: #16a34a"></i>Entregado</span>
+      <span><i class="dot vehicle"></i>Driver</span>
+      <span><i class="dot" style="background: #64748b"></i>Unassigned</span>
+      <span><i class="dot" style="background: #7c3aed"></i>On the way</span>
+      <span><i class="dot" style="background: #16a34a"></i>Delivered</span>
     </div>
   </section>
 </div>

@@ -1,4 +1,4 @@
-import { AuthResponse, UserProfile, UserRole } from '@logistica/shared';
+import { AuthResponse, UserProfile, UserRole } from '@logistics/shared';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { DataSource } from 'typeorm';
@@ -47,7 +47,7 @@ export class AuthService {
       user?.passwordHash,
     );
     if (!user || !user.isActive || !passwordMatches) {
-      throw new UnauthorizedException('Email o contraseña incorrectos');
+      throw new UnauthorizedException('Incorrect email or password');
     }
     return this.issue(toUserProfile(user));
   }

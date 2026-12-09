@@ -1,4 +1,4 @@
-import { AuthResponse, AuthUser, UserProfile } from '@logistica/shared';
+import { AuthResponse, AuthUser, UserProfile } from '@logistics/shared';
 import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
 import {
   ApiCreatedResponse,
@@ -17,7 +17,7 @@ import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { UsersService } from '../users/users.service';
 
-@ApiTags('Autenticación')
+@ApiTags('Authentication')
 @Controller('auth')
 export class AuthController {
   constructor(
@@ -28,12 +28,12 @@ export class AuthController {
   @Public()
   @Post('register')
   @ApiOperation({
-    summary: 'Registrar una organización',
+    summary: 'Register an organization',
     description:
-      'Crea la organización y su primer usuario con rol ADMIN. Devuelve el token listo para usar.',
+      'Creates the organization and its first user with the ADMIN role. Returns a ready-to-use token.',
   })
   @ApiCreatedResponse({ type: AuthTokenResponse })
-  @ApiErrors(400, [409, 'Ya existe un usuario con ese email.'])
+  @ApiErrors(400, [409, 'A user with that email already exists.'])
   register(@Body() dto: RegisterDto): Promise<AuthResponse> {
     return this.authService.register(dto);
   }
@@ -42,18 +42,18 @@ export class AuthController {
   @Post('login')
   @HttpCode(200)
   @ApiOperation({
-    summary: 'Iniciar sesión',
-    description: 'Devuelve un JWT para usar en el resto de las rutas.',
+    summary: 'Log in',
+    description: 'Returns a JWT to use on the other routes.',
   })
   @ApiOkResponse({ type: AuthTokenResponse })
-  @ApiErrors(400, [401, 'Email o contraseña incorrectos.'])
+  @ApiErrors(400, [401, 'Incorrect email or password.'])
   login(@Body() dto: LoginDto): Promise<AuthResponse> {
     return this.authService.login(dto);
   }
 
   @Get('me')
   @Authenticated()
-  @ApiOperation({ summary: 'Mi perfil' })
+  @ApiOperation({ summary: 'My profile' })
   @ApiOkResponse({ type: UserProfileResponse })
   me(@CurrentUser() user: AuthUser): Promise<UserProfile> {
     return this.usersService.getProfile(user.id);

@@ -1,4 +1,4 @@
-import { OrderStatus, VehicleType } from '@logistica/shared';
+import { OrderStatus, VehicleType } from '@logistics/shared';
 import { Driver } from '../drivers/driver.entity';
 import { User } from '../users/user.entity';
 import { OrderEvent } from './order-event.entity';
@@ -7,11 +7,11 @@ import { Order } from './order.entity';
 
 const buildOrder = (status: OrderStatus): Order =>
   Object.assign(new Order(), {
-    code: 'PED-ABCD2345',
+    code: 'ORD-ABCD2345',
     status,
     recipientName: 'Lucía Gómez',
     recipientPhone: '+54 11 5555 0000',
-    pickupAddress: 'Depósito Central',
+    pickupAddress: 'Central Warehouse',
     pickupLocation: { type: 'Point', coordinates: [-58.4, -34.6] },
     dropoffAddress: 'Av. Siempreviva 742',
     dropoffLocation: { type: 'Point', coordinates: [-58.38, -34.61] },
@@ -39,8 +39,8 @@ const buildOrder = (status: OrderStatus): Order =>
     ],
   });
 
-describe('vista pública de seguimiento', () => {
-  it('no expone datos personales', () => {
+describe('public tracking view', () => {
+  it('does not expose personal data', () => {
     const json = JSON.stringify(
       toTrackingView(buildOrder(OrderStatus.OnTheWay)),
     );
@@ -50,10 +50,10 @@ describe('vista pública de seguimiento', () => {
     expect(json).not.toContain('Lucía');
     expect(json).not.toContain('Repartidora');
     expect(json).not.toContain('rita@');
-    expect(json).not.toContain('Depósito');
+    expect(json).not.toContain('Warehouse');
   });
 
-  it('muestra la ubicación del repartidor solo durante la entrega', () => {
+  it('shows the driver location only during delivery', () => {
     expect(
       toTrackingView(buildOrder(OrderStatus.OnTheWay)).driver?.location,
     ).toEqual({
@@ -68,7 +68,7 @@ describe('vista pública de seguimiento', () => {
     ).toBeNull();
   });
 
-  it('ordena el historial cronológicamente', () => {
+  it('sorts the history chronologically', () => {
     expect(
       toTrackingView(buildOrder(OrderStatus.Assigned)).history.map(
         (h) => h.status,

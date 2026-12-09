@@ -1,4 +1,4 @@
-import { OrderStatus, TrackingView, VehicleType } from '@logistica/shared';
+import { OrderStatus, TrackingView, VehicleType } from '@logistics/shared';
 import { ApiProperty } from '@nestjs/swagger';
 import { GeoPointResponse } from '../../common/responses/geo-point.response';
 
@@ -10,7 +10,7 @@ export class TrackingDriverResponse {
   vehicleType: VehicleType;
 
   @ApiProperty({
-    description: 'Solo se informa mientras el pedido está en curso.',
+    description: 'Only reported while the order is in progress.',
   })
   location: GeoPointResponse | null;
 }
@@ -24,7 +24,7 @@ export class TrackingEventResponse {
 }
 
 export class TrackingResponse implements TrackingView {
-  @ApiProperty({ example: 'PED-6HKL2KCN' })
+  @ApiProperty({ example: 'ORD-6HKL2KCN' })
   code: string;
 
   @ApiProperty({ enum: OrderStatus, enumName: 'OrderStatus' })

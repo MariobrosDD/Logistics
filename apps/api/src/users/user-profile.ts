@@ -1,4 +1,4 @@
-import { UserProfile } from '@logistica/shared';
+import { UserProfile } from '@logistics/shared';
 import { User } from './user.entity';
 
 export const toUserProfile = (user: User): UserProfile => ({

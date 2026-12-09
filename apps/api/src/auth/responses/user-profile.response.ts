@@ -1,14 +1,14 @@
-import { UserProfile, UserRole } from '@logistica/shared';
+import { UserProfile, UserRole } from '@logistics/shared';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class OrganizationSummaryResponse {
   @ApiProperty({ format: 'uuid' })
   id: string;
 
-  @ApiProperty({ example: 'Logística Demo' })
+  @ApiProperty({ example: 'Demo Logistics' })
   name: string;
 
-  @ApiProperty({ example: 'logistica-demo' })
+  @ApiProperty({ example: 'demo-logistics' })
   slug: string;
 }
 
@@ -16,10 +16,10 @@ export class UserProfileResponse implements UserProfile {
   @ApiProperty({ format: 'uuid' })
   id: string;
 
-  @ApiProperty({ example: 'operador@demo.test' })
+  @ApiProperty({ example: 'operator@demo.test' })
   email: string;
 
-  @ApiProperty({ example: 'Oscar Operador' })
+  @ApiProperty({ example: 'Oscar Operator' })
   fullName: string;
 
   @ApiProperty({

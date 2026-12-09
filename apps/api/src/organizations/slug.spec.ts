@@ -1,13 +1,13 @@
 import { toSlug } from './slug';
 
 describe('toSlug', () => {
-  it('normaliza acentos, espacios y símbolos', () => {
+  it('normalizes accents, spaces and symbols', () => {
     expect(toSlug('Envíos Rápidos & Cía.')).toMatch(
       /^envios-rapidos-cia-[0-9a-f]{6}$/,
     );
   });
 
-  it('genera slugs distintos para el mismo nombre', () => {
-    expect(toSlug('Logística')).not.toBe(toSlug('Logística'));
+  it('generates different slugs for the same name', () => {
+    expect(toSlug('Acme Logistics')).not.toBe(toSlug('Acme Logistics'));
   });
 });

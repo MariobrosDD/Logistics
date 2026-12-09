@@ -10,10 +10,10 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('muestra el título', async () => {
+  it('renders the title', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Repartidor');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Driver');
   });
 });

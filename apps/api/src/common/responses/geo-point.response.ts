@@ -1,4 +1,4 @@
-import { GeoPoint } from '@logistica/shared';
+import { GeoPoint } from '@logistics/shared';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class GeoPointResponse implements GeoPoint {

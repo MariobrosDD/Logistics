@@ -5,7 +5,7 @@ import {
 } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { AuthResponse, UserRole } from '@logistica/shared';
+import { AuthResponse, UserRole } from '@logistics/shared';
 import { firstValueFrom } from 'rxjs';
 import { authInterceptor } from './auth.interceptor';
 import { AuthService, DriverAccountError } from './auth.service';
@@ -48,8 +48,8 @@ describe('AuthService', () => {
 
   afterEach(() => http.verify());
 
-  it('guarda la sesión al ingresar', async () => {
-    const login = firstValueFrom(auth.login('ana@demo.test', 'clave'));
+  it('stores the session on login', async () => {
+    const login = firstValueFrom(auth.login('ana@demo.test', 'secret'));
     http.expectOne('/api/auth/login').flush(response(UserRole.Admin));
 
     await expect(login).resolves.toMatchObject({ role: UserRole.Admin });
@@ -57,8 +57,8 @@ describe('AuthService', () => {
     expect(localStorage.length).toBe(1);
   });
 
-  it('rechaza cuentas de repartidor sin guardar sesión', async () => {
-    const login = firstValueFrom(auth.login('rita@demo.test', 'clave'));
+  it('rejects driver accounts without storing a session', async () => {
+    const login = firstValueFrom(auth.login('rita@demo.test', 'secret'));
     http.expectOne('/api/auth/login').flush(response(UserRole.Driver));
 
     await expect(login).rejects.toBeInstanceOf(DriverAccountError);
@@ -66,8 +66,8 @@ describe('AuthService', () => {
     expect(localStorage.length).toBe(0);
   });
 
-  it('agrega el token a las peticiones de la API', async () => {
-    const login = firstValueFrom(auth.login('ana@demo.test', 'clave'));
+  it('adds the token to API requests', async () => {
+    const login = firstValueFrom(auth.login('ana@demo.test', 'secret'));
     http.expectOne('/api/auth/login').flush(response(UserRole.Operator));
     await login;
 
@@ -80,11 +80,11 @@ describe('AuthService', () => {
     request.flush({});
   });
 
-  it('cierra la sesión cuando la API responde 401', async () => {
+  it('logs out when the API responds 401', async () => {
     const navigate = vi
       .spyOn(TestBed.inject(Router), 'navigate')
       .mockResolvedValue(true);
-    const login = firstValueFrom(auth.login('ana@demo.test', 'clave'));
+    const login = firstValueFrom(auth.login('ana@demo.test', 'secret'));
     http.expectOne('/api/auth/login').flush(response(UserRole.Admin));
     await login;
 

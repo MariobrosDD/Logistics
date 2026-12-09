@@ -1,25 +1,25 @@
 services:
   postgres:
     image: postgis/postgis:17-3.5
-    container_name: logistica-postgres
+    container_name: logistics-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-logistica}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-logistica}
-      POSTGRES_DB: ${POSTGRES_DB:-logistica}
+      POSTGRES_USER: ${POSTGRES_USER:-logistics}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-logistics}
+      POSTGRES_DB: ${POSTGRES_DB:-logistics}
     ports:
       - '${POSTGRES_PORT:-5432}:5432'
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-logistica}']
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-logistics}']
       interval: 5s
       timeout: 5s
       retries: 10
 
   redis:
     image: redis:8-alpine
-    container_name: logistica-redis
+    container_name: logistics-redis
     restart: unless-stopped
     ports:
       - '${REDIS_PORT:-6379}:6379'

@@ -13,14 +13,14 @@ const operationId = (controllerKey: string, methodKey: string) => {
 
 export const setupDocs = (app: INestApplication) => {
   const config = new DocumentBuilder()
-    .setTitle('Logística API')
+    .setTitle('Logistics API')
     .setDescription(
       [
-        'API de la plataforma de logística: pedidos, repartidores y seguimiento.',
+        'Logistics platform API: orders, drivers and tracking.',
         '',
-        'Para probar las rutas protegidas, ingresa con `POST /api/auth/login`, copia el `accessToken` y pégalo en la sección de autenticación.',
+        'To try the protected routes, log in with `POST /api/auth/login`, copy the `accessToken` and paste it in the authentication section.',
         '',
-        'Con los datos de demostración puedes usar `operador@demo.test` / `demo-operador-123`.',
+        'With the demo data you can use `operator@demo.test` / `demo-operator-123`.',
       ].join('\n'),
     )
     .setVersion('1.0')
@@ -28,14 +28,14 @@ export const setupDocs = (app: INestApplication) => {
       type: 'http',
       scheme: 'bearer',
       bearerFormat: 'JWT',
-      description: 'Token que devuelve el login o el registro.',
+      description: 'Token returned by login or registration.',
     })
-    .addTag('Autenticación', 'Registro de organizaciones, login y perfil.')
-    .addTag('Usuarios', 'Personas de la organización.')
-    .addTag('Repartidores', 'Flota de la organización.')
-    .addTag('Pedidos', 'Alta, asignación y estados de los pedidos.')
-    .addTag('Seguimiento', 'Consulta pública para el destinatario.')
-    .addTag('Estado', 'Disponibilidad de la API.')
+    .addTag('Authentication', 'Organization registration, login and profile.')
+    .addTag('Users', 'People in the organization.')
+    .addTag('Drivers', 'The organization fleet.')
+    .addTag('Orders', 'Order creation, assignment and status.')
+    .addTag('Tracking', 'Public lookup for the recipient.')
+    .addTag('Health', 'API availability.')
     .build();
 
   const document = SwaggerModule.createDocument(app, config, {
@@ -56,12 +56,11 @@ export const setupDocs = (app: INestApplication) => {
       persistAuth: true,
       authentication: { preferredSecurityScheme: 'bearer' },
       hideClientButton: true,
-      metaData: { title: 'Logística API' },
+      metaData: { title: 'Logistics API' },
       showDeveloperTools: 'never',
       telemetry: false,
       agent: { disabled: true },
       mcp: { disabled: true },
-      localization: { locale: 'es' },
       defaultHttpClient: { targetKey: 'js', clientKey: 'fetch' },
     }),
   );

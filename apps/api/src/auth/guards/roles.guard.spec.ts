@@ -1,4 +1,4 @@
-import { AuthUser, UserRole } from '@logistica/shared';
+import { AuthUser, UserRole } from '@logistics/shared';
 import { ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { RolesGuard } from './roles.guard';
@@ -27,11 +27,11 @@ const operator: AuthUser = {
 describe('RolesGuard', () => {
   const guard = new RolesGuard(new Reflector());
 
-  it('permite rutas sin roles definidos', () => {
+  it('allows routes without roles', () => {
     expect(guard.canActivate(contextFor(undefined, operator))).toBe(true);
   });
 
-  it('permite un rol incluido', () => {
+  it('allows an included role', () => {
     expect(
       guard.canActivate(
         contextFor([UserRole.Admin, UserRole.Operator], operator),
@@ -39,7 +39,7 @@ describe('RolesGuard', () => {
     ).toBe(true);
   });
 
-  it('bloquea un rol no incluido', () => {
+  it('blocks a role that is not included', () => {
     expect(() =>
       guard.canActivate(contextFor([UserRole.Admin], operator)),
     ).toThrow(ForbiddenException);

@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { DriverView, OrderStatus, OrderView, Page } from '@logistica/shared';
+import { DriverView, OrderStatus, OrderView, Page } from '@logistics/shared';
 import { forkJoin } from 'rxjs';
 import { apiErrorMessage } from '../../core/api/api-error';
 import { OrdersApi } from '../../core/api/orders.api';
@@ -31,7 +31,7 @@ export class OrdersPage {
   private readonly router = inject(Router);
 
   protected readonly filters: Filter[] = [
-    { label: 'Todos', status: null },
+    { label: 'All', status: null },
     ...Object.values(OrderStatus).map((status) => ({
       label: ORDER_STATUS_LABELS[status],
       status,
@@ -90,7 +90,7 @@ export class OrdersPage {
 
   protected open(id: string): void {
     if (!id.startsWith('driver-')) {
-      void this.router.navigate(['/pedidos', id]);
+      void this.router.navigate(['/orders', id]);
     }
   }
 

@@ -1,4 +1,4 @@
-import { AuthUser, DriverView, UserRole } from '@logistica/shared';
+import { AuthUser, DriverView, UserRole } from '@logistics/shared';
 import { Controller, Get } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Authenticated } from '../auth/decorators/authenticated.decorator';
@@ -7,7 +7,7 @@ import { Roles } from '../auth/decorators/roles.decorator';
 import { DriversService } from './drivers.service';
 import { DriverResponse } from './responses/driver.response';
 
-@ApiTags('Repartidores')
+@ApiTags('Drivers')
 @Authenticated()
 @Controller('drivers')
 export class DriversController {
@@ -16,9 +16,9 @@ export class DriversController {
   @Get()
   @Roles(UserRole.Admin, UserRole.Operator)
   @ApiOperation({
-    summary: 'Listar repartidores',
+    summary: 'List drivers',
     description:
-      'Incluye la última ubicación conocida y cuántos pedidos activos tiene cada uno.',
+      'Includes the last known location and how many active orders each one has.',
   })
   @ApiOkResponse({ type: [DriverResponse] })
   list(@CurrentUser() user: AuthUser): Promise<DriverView[]> {

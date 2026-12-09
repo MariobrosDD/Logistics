@@ -1,4 +1,4 @@
-import { UserRole } from '@logistica/shared';
+import { UserRole } from '@logistics/shared';
 
 export interface JwtPayload {
   sub: string;

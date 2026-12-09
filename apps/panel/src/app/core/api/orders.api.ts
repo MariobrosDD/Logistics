@@ -8,7 +8,7 @@ import {
   OrderView,
   Page,
   PlaceInput,
-} from '@logistica/shared';
+} from '@logistics/shared';
 import { Observable } from 'rxjs';
 
 export interface NewOrder {

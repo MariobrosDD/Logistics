@@ -4,14 +4,14 @@ import { Public } from '../auth/decorators/public.decorator';
 import { AppService } from './app.service';
 import { HealthResponse } from './responses/health.response';
 
-@ApiTags('Estado')
+@ApiTags('Health')
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Public()
   @Get('health')
-  @ApiOperation({ summary: 'Comprobar que la API responde' })
+  @ApiOperation({ summary: 'Check that the API is up' })
   @ApiOkResponse({ type: HealthResponse })
   getHealth() {
     return this.appService.getHealth();

@@ -1,4 +1,4 @@
-import { DriverStatus, VehicleType } from '@logistica/shared';
+import { DriverStatus, VehicleType } from '@logistics/shared';
 import {
   Column,
   Entity,

@@ -1,4 +1,4 @@
-import { UserRole } from '@logistica/shared';
+import { UserRole } from '@logistics/shared';
 import { ExecutionContext, UnauthorizedException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
@@ -23,19 +23,19 @@ describe('JwtAuthGuard', () => {
   const jwtService = new JwtService({ secret: 'test-secret' });
   const guard = new JwtAuthGuard(jwtService, new Reflector());
 
-  it('deja pasar rutas públicas sin token', async () => {
+  it('lets public routes through without a token', async () => {
     await expect(
       guard.canActivate(contextWith({ headers: {} }, true)),
     ).resolves.toBe(true);
   });
 
-  it('rechaza peticiones sin token', async () => {
+  it('rejects requests without a token', async () => {
     await expect(
       guard.canActivate(contextWith({ headers: {} })),
     ).rejects.toBeInstanceOf(UnauthorizedException);
   });
 
-  it('rechaza un token firmado con otro secreto', async () => {
+  it('rejects a token signed with another secret', async () => {
     const forged = await new JwtService({ secret: 'otro' }).signAsync({
       sub: 'x',
     });
@@ -47,7 +47,7 @@ describe('JwtAuthGuard', () => {
     ).rejects.toBeInstanceOf(UnauthorizedException);
   });
 
-  it('carga el usuario autenticado en la petición', async () => {
+  it('attaches the authenticated user to the request', async () => {
     const token = await jwtService.signAsync({
       sub: 'user-1',
       org: 'org-1',

@@ -1,9 +1,9 @@
 export enum OrderStatus {
-  Created = 'CREADO',
-  Assigned = 'ASIGNADO',
-  PickedUp = 'RETIRADO',
-  OnTheWay = 'EN_CAMINO',
-  Delivered = 'ENTREGADO',
-  Failed = 'FALLIDO',
-  Cancelled = 'CANCELADO',
+  Created = 'CREATED',
+  Assigned = 'ASSIGNED',
+  PickedUp = 'PICKED_UP',
+  OnTheWay = 'ON_THE_WAY',
+  Delivered = 'DELIVERED',
+  Failed = 'FAILED',
+  Cancelled = 'CANCELLED',
 }

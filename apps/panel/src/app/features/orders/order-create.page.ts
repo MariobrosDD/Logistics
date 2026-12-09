@@ -5,7 +5,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { GeoPoint } from '@logistica/shared';
+import { GeoPoint } from '@logistics/shared';
 import { apiErrorMessage } from '../../core/api/api-error';
 import { OrdersApi } from '../../core/api/orders.api';
 import {
@@ -16,7 +16,7 @@ import {
 
 type Target = 'pickup' | 'dropoff';
 
-const LAST_PICKUP_KEY = 'logistica.panel.lastPickup';
+const LAST_PICKUP_KEY = 'logistics.panel.lastPickup';
 
 interface StoredPickup {
   address: string;
@@ -78,7 +78,7 @@ export class OrderCreatePage {
         id: 'pickup',
         position: pickup,
         color: PICKUP_COLOR,
-        label: 'Retiro',
+        label: 'Pickup',
       });
     }
     if (dropoff) {
@@ -86,7 +86,7 @@ export class OrderCreatePage {
         id: 'dropoff',
         position: dropoff,
         color: DROPOFF_COLOR,
-        label: 'Entrega',
+        label: 'Drop-off',
       });
     }
     return markers;
@@ -139,7 +139,7 @@ export class OrderCreatePage {
             LAST_PICKUP_KEY,
             JSON.stringify({ address: value.pickupAddress, location: pickup }),
           );
-          void this.router.navigate(['/pedidos', order.id]);
+          void this.router.navigate(['/orders', order.id]);
         },
         error: (error: unknown) => {
           this.error.set(apiErrorMessage(error));

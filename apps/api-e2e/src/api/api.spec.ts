@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 describe('GET /api/health', () => {
-  it('responde ok', async () => {
+  it('responds ok', async () => {
     const res = await axios.get(`/api/health`);
 
     expect(res.status).toBe(200);

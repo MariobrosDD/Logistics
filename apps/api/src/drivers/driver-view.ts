@@ -1,4 +1,4 @@
-import { DriverSummary, DriverView } from '@logistica/shared';
+import { DriverSummary, DriverView } from '@logistics/shared';
 import { fromPoint } from '../common/geo';
 import { Driver } from './driver.entity';
 

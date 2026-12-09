@@ -1,66 +1,58 @@
 <div class="page-header">
   <div>
-    <h1>Nuevo pedido</h1>
-    <p>Completa los datos y marca los puntos de retiro y entrega en el mapa.</p>
+    <h1>New order</h1>
+    <p>
+      Fill in the details and mark the pickup and drop-off points on the map.
+    </p>
   </div>
-  <a class="btn" routerLink="/pedidos">Volver</a>
+  <a class="btn" routerLink="/orders">Back</a>
 </div>
 
 <form class="layout" [formGroup]="form" (ngSubmit)="submit()">
   <section class="card form">
-    <h2>Destinatario</h2>
+    <h2>Recipient</h2>
     <label class="field">
-      <span>Nombre</span>
+      <span>Name</span>
       <input formControlName="recipientName" />
       @if (invalid('recipientName')) {
-      <small class="hint">Ingresa el nombre del destinatario.</small>
+      <small class="hint">Enter the recipient's name.</small>
       }
     </label>
     <label class="field">
-      <span>Teléfono</span>
+      <span>Phone</span>
       <input formControlName="recipientPhone" placeholder="+54 11 5555-0000" />
       @if (invalid('recipientPhone')) {
-      <small class="hint">Ingresa un teléfono válido.</small>
+      <small class="hint">Enter a valid phone number.</small>
       }
     </label>
 
-    <h2>Recorrido</h2>
+    <h2>Route</h2>
     <div class="place" [class.active]="target() === 'pickup'">
       <button type="button" class="pick" (click)="target.set('pickup')">
         <i class="pin pickup"></i>
         <span>
-          <strong>Retiro</strong>
-          <small
-            >{{ pickup() ? 'Punto marcado' : 'Haz clic en el mapa' }}</small
-          >
+          <strong>Pickup</strong>
+          <small>{{ pickup() ? 'Point set' : 'Click on the map' }}</small>
         </span>
       </button>
-      <input
-        formControlName="pickupAddress"
-        placeholder="Dirección de retiro"
-      />
+      <input formControlName="pickupAddress" placeholder="Pickup address" />
     </div>
     <div class="place" [class.active]="target() === 'dropoff'">
       <button type="button" class="pick" (click)="target.set('dropoff')">
         <i class="pin dropoff"></i>
         <span>
-          <strong>Entrega</strong>
-          <small
-            >{{ dropoff() ? 'Punto marcado' : 'Haz clic en el mapa' }}</small
-          >
+          <strong>Drop-off</strong>
+          <small>{{ dropoff() ? 'Point set' : 'Click on the map' }}</small>
         </span>
       </button>
-      <input
-        formControlName="dropoffAddress"
-        placeholder="Dirección de entrega"
-      />
+      <input formControlName="dropoffAddress" placeholder="Drop-off address" />
     </div>
 
     <label class="field">
-      <span>Instrucciones (opcional)</span>
+      <span>Instructions (optional)</span>
       <textarea
         formControlName="instructions"
-        placeholder="Ej.: tocar timbre 3B"
+        placeholder="E.g. ring bell 3B"
       ></textarea>
     </label>
 
@@ -69,16 +61,15 @@
     }
 
     <button type="submit" class="btn primary block" [disabled]="!canSubmit()">
-      {{ saving() ? 'Creando…' : 'Crear pedido' }}
+      {{ saving() ? 'Creating…' : 'Create order' }}
     </button>
   </section>
 
   <section class="card map-card">
     <div class="map-hint">
-      Marcando:
+      Placing:
       <strong
-        >{{ target() === 'pickup' ? 'punto de retiro' : 'punto de entrega'
-        }}</strong
+        >{{ target() === 'pickup' ? 'pickup point' : 'drop-off point' }}</strong
       >
     </div>
     <panel-map

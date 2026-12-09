@@ -1,4 +1,4 @@
-import { ACTIVE_ORDER_STATUSES, DriverView } from '@logistica/shared';
+import { ACTIVE_ORDER_STATUSES, DriverView } from '@logistics/shared';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
@@ -31,9 +31,7 @@ export class DriversService {
       relations: { user: true },
     });
     if (!driver) {
-      throw new NotFoundException(
-        'No existe un perfil de repartidor para este usuario',
-      );
+      throw new NotFoundException('There is no driver profile for this user');
     }
     return driver;
   }

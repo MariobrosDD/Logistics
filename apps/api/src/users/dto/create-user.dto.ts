@@ -1,4 +1,4 @@
-import { UserRole, VehicleType } from '@logistica/shared';
+import { UserRole, VehicleType } from '@logistics/shared';
 import { Transform } from 'class-transformer';
 import {
   IsEmail,
@@ -14,14 +14,14 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 export class CreateUserDto {
   @ApiProperty({ example: 'marta@demo.test' })
   @Transform(({ value }) => String(value).trim().toLowerCase())
-  @IsEmail({}, { message: 'El email no es válido' })
+  @IsEmail({}, { message: 'The email is not valid' })
   @MaxLength(160)
   email: string;
 
-  @ApiProperty({ example: 'clave-inicial-123' })
+  @ApiProperty({ example: 'initial-password-123' })
   @IsString()
   @Length(8, 72, {
-    message: 'La contraseña debe tener entre 8 y 72 caracteres',
+    message: 'The password must be between 8 and 72 characters',
   })
   password: string;
 
@@ -36,7 +36,7 @@ export class CreateUserDto {
     example: UserRole.Driver,
   })
   @IsIn([UserRole.Operator, UserRole.Driver], {
-    message: 'El rol debe ser OPERADOR o REPARTIDOR',
+    message: 'The role must be OPERATOR or DRIVER',
   })
   role: UserRole.Operator | UserRole.Driver;
 
@@ -49,7 +49,7 @@ export class CreateUserDto {
   @ApiPropertyOptional({
     enum: VehicleType,
     enumName: 'VehicleType',
-    description: 'Solo para repartidores.',
+    description: 'Drivers only.',
   })
   @IsOptional()
   @IsEnum(VehicleType)
@@ -57,7 +57,7 @@ export class CreateUserDto {
 
   @ApiPropertyOptional({
     example: 'AC456BD',
-    description: 'Solo para repartidores.',
+    description: 'Drivers only.',
   })
   @IsOptional()
   @IsString()

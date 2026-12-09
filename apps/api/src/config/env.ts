@@ -11,7 +11,7 @@ const required = ['DATABASE_URL', 'JWT_SECRET'] as const;
 export const validateEnv = (config: Record<string, unknown>): Env => {
   const missing = required.filter((key) => !config[key]);
   if (missing.length > 0) {
-    throw new Error(`Faltan variables de entorno: ${missing.join(', ')}`);
+    throw new Error(`Missing environment variables: ${missing.join(', ')}`);
   }
 
   return {

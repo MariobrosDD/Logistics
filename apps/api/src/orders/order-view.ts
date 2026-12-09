@@ -4,7 +4,7 @@ import {
   OrderStatus,
   OrderView,
   TrackingView,
-} from '@logistica/shared';
+} from '@logistics/shared';
 import { fromPoint } from '../common/geo';
 import { toDriverSummary } from '../drivers/driver-view';
 import { OrderEvent } from './order-event.entity';

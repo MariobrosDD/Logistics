@@ -1,4 +1,4 @@
-import { GeoPoint } from '@logistica/shared';
+import { GeoPoint } from '@logistics/shared';
 import { Point } from 'typeorm';
 
 export const toPoint = ({ lat, lng }: GeoPoint): Point => ({

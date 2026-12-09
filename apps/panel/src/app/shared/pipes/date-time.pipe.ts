@@ -1,13 +1,13 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-const dateTime = new Intl.DateTimeFormat('es', {
+const dateTime = new Intl.DateTimeFormat('en', {
   day: '2-digit',
   month: 'short',
   hour: '2-digit',
   minute: '2-digit',
 });
 
-const relative = new Intl.RelativeTimeFormat('es', { numeric: 'auto' });
+const relative = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 
 @Pipe({ name: 'dateTime' })
 export class DateTimePipe implements PipeTransform {

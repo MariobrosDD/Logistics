@@ -3,7 +3,7 @@ import {
   OrderStatus,
   UserRole,
   VehicleType,
-} from '@logistica/shared';
+} from '@logistics/shared';
 
 export type Tone =
   | 'neutral'
@@ -14,13 +14,13 @@ export type Tone =
   | 'danger';
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
-  [OrderStatus.Created]: 'Creado',
-  [OrderStatus.Assigned]: 'Asignado',
-  [OrderStatus.PickedUp]: 'Retirado',
-  [OrderStatus.OnTheWay]: 'En camino',
-  [OrderStatus.Delivered]: 'Entregado',
-  [OrderStatus.Failed]: 'Fallido',
-  [OrderStatus.Cancelled]: 'Cancelado',
+  [OrderStatus.Created]: 'Created',
+  [OrderStatus.Assigned]: 'Assigned',
+  [OrderStatus.PickedUp]: 'Picked up',
+  [OrderStatus.OnTheWay]: 'On the way',
+  [OrderStatus.Delivered]: 'Delivered',
+  [OrderStatus.Failed]: 'Failed',
+  [OrderStatus.Cancelled]: 'Cancelled',
 };
 
 export const ORDER_STATUS_TONES: Record<OrderStatus, Tone> = {
@@ -43,34 +43,34 @@ export const TONE_COLORS: Record<Tone, string> = {
 };
 
 export const STATUS_ACTION_LABELS: Partial<Record<OrderStatus, string>> = {
-  [OrderStatus.PickedUp]: 'Marcar retirado',
-  [OrderStatus.OnTheWay]: 'Marcar en camino',
-  [OrderStatus.Delivered]: 'Marcar entregado',
-  [OrderStatus.Failed]: 'Marcar fallido',
-  [OrderStatus.Cancelled]: 'Cancelar pedido',
+  [OrderStatus.PickedUp]: 'Mark picked up',
+  [OrderStatus.OnTheWay]: 'Mark on the way',
+  [OrderStatus.Delivered]: 'Mark delivered',
+  [OrderStatus.Failed]: 'Mark failed',
+  [OrderStatus.Cancelled]: 'Cancel order',
 };
 
 export const DRIVER_STATUS_LABELS: Record<DriverStatus, string> = {
-  [DriverStatus.Available]: 'Disponible',
-  [DriverStatus.Busy]: 'Ocupado',
-  [DriverStatus.Offline]: 'Desconectado',
+  [DriverStatus.Available]: 'Available',
+  [DriverStatus.Busy]: 'Busy',
+  [DriverStatus.Offline]: 'Offline',
 };
 
 export const VEHICLE_LABELS: Record<VehicleType, string> = {
-  [VehicleType.Bicycle]: 'Bicicleta',
-  [VehicleType.Motorcycle]: 'Moto',
-  [VehicleType.Car]: 'Auto',
-  [VehicleType.Van]: 'Camioneta',
+  [VehicleType.Bicycle]: 'Bicycle',
+  [VehicleType.Motorcycle]: 'Motorcycle',
+  [VehicleType.Car]: 'Car',
+  [VehicleType.Van]: 'Van',
 };
 
 export const ROLE_LABELS: Record<UserRole, string> = {
-  [UserRole.Admin]: 'Administrador',
-  [UserRole.Operator]: 'Operador',
-  [UserRole.Driver]: 'Repartidor',
+  [UserRole.Admin]: 'Admin',
+  [UserRole.Operator]: 'Operator',
+  [UserRole.Driver]: 'Driver',
 };
 
 export const statusColor = (status: OrderStatus): string =>
   TONE_COLORS[ORDER_STATUS_TONES[status]];
 
 export const activeOrdersLabel = (count: number): string =>
-  count === 1 ? '1 pedido activo' : `${count} pedidos activos`;
+  count === 1 ? '1 active order' : `${count} active orders`;

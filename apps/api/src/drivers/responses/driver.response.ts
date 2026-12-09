@@ -3,7 +3,7 @@ import {
   DriverSummary,
   DriverView,
   VehicleType,
-} from '@logistica/shared';
+} from '@logistics/shared';
 import { ApiProperty } from '@nestjs/swagger';
 import { GeoPointResponse } from '../../common/responses/geo-point.response';
 
@@ -38,7 +38,7 @@ export class DriverResponse
   status: DriverStatus;
 
   @ApiProperty({
-    description: 'Última posición informada por la app del repartidor.',
+    description: 'Last position reported by the driver app.',
   })
   lastLocation: GeoPointResponse | null;
 
@@ -46,7 +46,7 @@ export class DriverResponse
   lastSeenAt: string | null;
 
   @ApiProperty({
-    description: 'Pedidos asignados que todavía no terminaron.',
+    description: 'Assigned orders that are not finished yet.',
     example: 2,
   })
   activeOrders: number;

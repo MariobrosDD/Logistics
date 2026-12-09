@@ -1,4 +1,4 @@
-import { UserProfile, UserRole } from '@logistica/shared';
+import { UserProfile, UserRole } from '@logistics/shared';
 import { ConflictException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, EntityManager, Repository } from 'typeorm';
@@ -9,7 +9,7 @@ import { hashPassword } from './password';
 import { User } from './user.entity';
 import { toUserProfile } from './user-profile';
 
-const EMAIL_TAKEN = 'Ya existe un usuario con ese email';
+const EMAIL_TAKEN = 'A user with that email already exists';
 
 export interface NewUser {
   organizationId: string;

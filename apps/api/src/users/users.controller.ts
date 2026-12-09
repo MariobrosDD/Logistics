@@ -1,4 +1,4 @@
-import { AuthUser, UserProfile, UserRole } from '@logistica/shared';
+import { AuthUser, UserProfile, UserRole } from '@logistics/shared';
 import { Body, Controller, Get, Post } from '@nestjs/common';
 import {
   ApiCreatedResponse,
@@ -14,7 +14,7 @@ import { ApiErrors } from '../docs/api-errors.decorator';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UsersService } from './users.service';
 
-@ApiTags('Usuarios')
+@ApiTags('Users')
 @Authenticated()
 @Controller('users')
 export class UsersController {
@@ -22,7 +22,7 @@ export class UsersController {
 
   @Get()
   @Roles(UserRole.Admin, UserRole.Operator)
-  @ApiOperation({ summary: 'Listar usuarios de la organización' })
+  @ApiOperation({ summary: 'List the organization users' })
   @ApiOkResponse({ type: [UserProfileResponse] })
   list(@CurrentUser() user: AuthUser): Promise<UserProfile[]> {
     return this.usersService.listByOrganization(user.organizationId);
@@ -31,12 +31,12 @@ export class UsersController {
   @Post()
   @Roles(UserRole.Admin)
   @ApiOperation({
-    summary: 'Crear un usuario',
+    summary: 'Create a user',
     description:
-      'Agrega un operador o un repartidor. Para un repartidor también se crea su ficha con el vehículo.',
+      'Adds an operator or a driver. For a driver, their profile with the vehicle is created too.',
   })
   @ApiCreatedResponse({ type: UserProfileResponse })
-  @ApiErrors(400, [409, 'Ya existe un usuario con ese email.'])
+  @ApiErrors(400, [409, 'A user with that email already exists.'])
   create(
     @CurrentUser() user: AuthUser,
     @Body() dto: CreateUserDto,

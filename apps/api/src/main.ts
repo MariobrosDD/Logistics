@@ -39,9 +39,9 @@ async function bootstrap() {
   }
   await app.listen(port);
   await signalReady(app.getHttpServer());
-  Logger.log(`API disponible en http://localhost:${port}/${globalPrefix}`);
+  Logger.log(`API available at http://localhost:${port}/${globalPrefix}`);
   if (docs) {
-    Logger.log(`Documentación en http://localhost:${port}/docs`);
+    Logger.log(`Docs at http://localhost:${port}/docs`);
   }
 }
 

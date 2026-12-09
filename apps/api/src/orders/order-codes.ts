@@ -8,7 +8,7 @@ export const generateOrderCode = (): string => {
     { length: CODE_LENGTH },
     () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)],
   );
-  return `PED-${chars.join('')}`;
+  return `ORD-${chars.join('')}`;
 };
 
 export const generateTrackingToken = (): string =>

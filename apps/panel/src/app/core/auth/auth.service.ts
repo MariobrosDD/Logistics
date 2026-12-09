@@ -1,19 +1,17 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthResponse, UserProfile, UserRole } from '@logistica/shared';
+import { AuthResponse, UserProfile, UserRole } from '@logistics/shared';
 import { map, Observable, tap } from 'rxjs';
 import { isTokenExpired } from './jwt';
 
-const STORAGE_KEY = 'logistica.panel.session';
+const STORAGE_KEY = 'logistics.panel.session';
 
 export const PANEL_ROLES: UserRole[] = [UserRole.Admin, UserRole.Operator];
 
 export class DriverAccountError extends Error {
   constructor() {
-    super(
-      'Esta cuenta es de repartidor: ingresa desde la app de repartidores.',
-    );
+    super('This is a driver account: log in from the driver app.');
   }
 }
 

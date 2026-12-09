@@ -8,12 +8,12 @@ import { ROLE_LABELS } from '../core/order-status';
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
     <header class="topbar">
-      <a class="brand" routerLink="/pedidos">
+      <a class="brand" routerLink="/orders">
         <span class="brand-mark">L</span>
-        <span>Logística</span>
+        <span>Logistics</span>
       </a>
       <nav>
-        <a routerLink="/pedidos" routerLinkActive="active">Pedidos</a>
+        <a routerLink="/orders" routerLinkActive="active">Orders</a>
       </nav>
       @if (auth.user(); as user) {
         <div class="account">
@@ -22,7 +22,7 @@ import { ROLE_LABELS } from '../core/order-status';
             <span>{{ role() }} · {{ user.organization.name }}</span>
           </div>
           <button type="button" class="btn ghost" (click)="auth.logout()">
-            Salir
+            Log out
           </button>
         </div>
       }

@@ -6,7 +6,7 @@ export const appRoutes: Route[] = [
   {
     path: 'login',
     canActivate: [guestGuard],
-    title: 'Ingresar · Logística',
+    title: 'Log in · Logistics',
     loadComponent: () =>
       import('./features/login/login.page').then((m) => m.LoginPage),
   },
@@ -15,24 +15,24 @@ export const appRoutes: Route[] = [
     component: ShellComponent,
     canActivate: [authGuard],
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'pedidos' },
+      { path: '', pathMatch: 'full', redirectTo: 'orders' },
       {
-        path: 'pedidos',
-        title: 'Pedidos · Logística',
+        path: 'orders',
+        title: 'Orders · Logistics',
         loadComponent: () =>
           import('./features/orders/orders.page').then((m) => m.OrdersPage),
       },
       {
-        path: 'pedidos/nuevo',
-        title: 'Nuevo pedido · Logística',
+        path: 'orders/new',
+        title: 'New order · Logistics',
         loadComponent: () =>
           import('./features/orders/order-create.page').then(
             (m) => m.OrderCreatePage,
           ),
       },
       {
-        path: 'pedidos/:id',
-        title: 'Pedido · Logística',
+        path: 'orders/:id',
+        title: 'Order · Logistics',
         loadComponent: () =>
           import('./features/orders/order-detail.page').then(
             (m) => m.OrderDetailPage,

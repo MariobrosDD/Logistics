@@ -5,7 +5,7 @@ import {
   OrderView,
   Page,
   Place,
-} from '@logistica/shared';
+} from '@logistics/shared';
 import { ApiProperty } from '@nestjs/swagger';
 import { GeoPointResponse } from '../../common/responses/geo-point.response';
 import { DriverSummaryResponse } from '../../drivers/responses/driver.response';
@@ -21,7 +21,7 @@ export class EventAuthorResponse {
   @ApiProperty({ format: 'uuid' })
   id: string;
 
-  @ApiProperty({ example: 'Oscar Operador' })
+  @ApiProperty({ example: 'Oscar Operator' })
   fullName: string;
 }
 
@@ -32,7 +32,7 @@ export class OrderEventResponse implements OrderEventView {
   @ApiProperty({ enum: OrderStatus, enumName: 'OrderStatus' })
   status: OrderStatus;
 
-  @ApiProperty({ description: 'Dónde estaba el repartidor, si la informó.' })
+  @ApiProperty({ description: 'Where the driver was, if reported.' })
   location: GeoPointResponse | null;
 
   createdBy: EventAuthorResponse | null;
@@ -45,7 +45,7 @@ export class OrderResponse implements OrderView {
   @ApiProperty({ format: 'uuid' })
   id: string;
 
-  @ApiProperty({ example: 'PED-6HKL2KCN' })
+  @ApiProperty({ example: 'ORD-6HKL2KCN' })
   code: string;
 
   @ApiProperty({ enum: OrderStatus, enumName: 'OrderStatus' })
@@ -61,13 +61,13 @@ export class OrderResponse implements OrderView {
 
   dropoff: PlaceResponse;
 
-  @ApiProperty({ example: 'Entregar en portería' })
+  @ApiProperty({ example: 'Leave with the doorman' })
   instructions: string | null;
 
   driver: DriverSummaryResponse | null;
 
   @ApiProperty({
-    description: 'Token del link público de seguimiento.',
+    description: 'Token for the public tracking link.',
     example: 'q3Jx0Zr7c1mWbN2yPq8LkT4vA9sDfGh1',
   })
   trackingToken: string;
@@ -85,7 +85,7 @@ export class OrderResponse implements OrderView {
 export class OrderDetailResponse extends OrderResponse implements OrderDetail {
   @ApiProperty({
     type: [OrderEventResponse],
-    description: 'Historial de cambios, del más antiguo al más reciente.',
+    description: 'Change history, oldest first.',
   })
   events: OrderEventResponse[];
 }

@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { OrderStatus } from '@logistica/shared';
+import { OrderStatus } from '@logistics/shared';
 import { ORDER_STATUS_LABELS, ORDER_STATUS_TONES } from '../core/order-status';
 
 @Component({

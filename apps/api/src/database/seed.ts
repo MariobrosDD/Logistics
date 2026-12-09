@@ -3,7 +3,7 @@ import {
   OrderStatus,
   UserRole,
   VehicleType,
-} from '@logistica/shared';
+} from '@logistics/shared';
 import { EntityManager } from 'typeorm';
 import { toPoint } from '../common/geo';
 import { Driver } from '../drivers/driver.entity';
@@ -18,16 +18,16 @@ import { hashPassword } from '../users/password';
 import { User } from '../users/user.entity';
 import dataSource from './data-source';
 
-const DEMO_SLUG = 'logistica-demo';
+const DEMO_SLUG = 'demo-logistics';
 
 export const DEMO_ACCOUNTS = {
   admin: { email: 'admin@demo.test', password: 'demo-admin-123' },
-  operator: { email: 'operador@demo.test', password: 'demo-operador-123' },
-  driverPassword: 'demo-repartidor-123',
+  operator: { email: 'operator@demo.test', password: 'demo-operator-123' },
+  driverPassword: 'demo-driver-123',
 };
 
 const DEPOT = {
-  address: 'Depósito Central, Av. Corrientes 1500',
+  address: 'Central Warehouse, Av. Corrientes 1500',
   lat: -34.6037,
   lng: -58.3871,
 };
@@ -161,16 +161,16 @@ async function seed(manager: EntityManager) {
   await manager.getRepository(Organization).delete({ slug: DEMO_SLUG });
   const organization = await manager
     .getRepository(Organization)
-    .save({ name: 'Logística Demo', slug: DEMO_SLUG });
+    .save({ name: 'Demo Logistics', slug: DEMO_SLUG });
 
   const admin = await createUser(manager, organization.id, {
     ...DEMO_ACCOUNTS.admin,
-    fullName: 'Ana Administradora',
+    fullName: 'Ana Admin',
     role: UserRole.Admin,
   });
   await createUser(manager, organization.id, {
     ...DEMO_ACCOUNTS.operator,
-    fullName: 'Oscar Operador',
+    fullName: 'Oscar Operator',
     role: UserRole.Operator,
   });
 
@@ -242,22 +242,22 @@ async function seed(manager: EntityManager) {
 
 async function main() {
   if (process.env.NODE_ENV === 'production') {
-    throw new Error('Los datos de demostración no se cargan en producción');
+    throw new Error('Demo data is not loaded in production');
   }
   await dataSource.initialize();
   try {
     const result = await dataSource.transaction(seed);
     console.log(
-      `Datos de demostración cargados: ${result.organization}, ${result.drivers} repartidores y ${result.orders} pedidos.`,
+      `Demo data loaded: ${result.organization}, ${result.drivers} drivers and ${result.orders} orders.`,
     );
     console.log(
-      `Administrador: ${DEMO_ACCOUNTS.admin.email} / ${DEMO_ACCOUNTS.admin.password}`,
+      `Admin: ${DEMO_ACCOUNTS.admin.email} / ${DEMO_ACCOUNTS.admin.password}`,
     );
     console.log(
-      `Operador: ${DEMO_ACCOUNTS.operator.email} / ${DEMO_ACCOUNTS.operator.password}`,
+      `Operator: ${DEMO_ACCOUNTS.operator.email} / ${DEMO_ACCOUNTS.operator.password}`,
     );
     console.log(
-      `Repartidores: ${DRIVERS.map((d) => d.email).join(', ')} / ${DEMO_ACCOUNTS.driverPassword}`,
+      `Drivers: ${DRIVERS.map((d) => d.email).join(', ')} / ${DEMO_ACCOUNTS.driverPassword}`,
     );
   } finally {
     await dataSource.destroy();

@@ -9,7 +9,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { GeoPoint } from '@logistica/shared';
+import { GeoPoint } from '@logistics/shared';
 import * as L from 'leaflet';
 
 export interface MapMarker {

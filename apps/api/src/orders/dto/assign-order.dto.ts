@@ -4,7 +4,7 @@ import { ApiProperty } from '@nestjs/swagger';
 export class AssignOrderDto {
   @ApiProperty({
     format: 'uuid',
-    description: 'Id del repartidor, de GET /api/drivers.',
+    description: 'Driver id, from GET /api/drivers.',
   })
   @IsUUID()
   driverId: string;

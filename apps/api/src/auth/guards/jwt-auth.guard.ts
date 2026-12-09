@@ -1,4 +1,4 @@
-import { AuthUser } from '@logistica/shared';
+import { AuthUser } from '@logistics/shared';
 import {
   CanActivate,
   ExecutionContext,
@@ -29,7 +29,7 @@ export class JwtAuthGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
     const token = this.extractToken(request.headers?.authorization);
     if (!token) {
-      throw new UnauthorizedException('Falta el token de acceso');
+      throw new UnauthorizedException('Missing access token');
     }
 
     try {
@@ -42,7 +42,7 @@ export class JwtAuthGuard implements CanActivate {
       request.user = user;
       return true;
     } catch {
-      throw new UnauthorizedException('Token inválido o vencido');
+      throw new UnauthorizedException('Invalid or expired token');
     }
   }
 

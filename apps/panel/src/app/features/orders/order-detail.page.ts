@@ -14,7 +14,7 @@ import {
   DriverView,
   OrderDetail,
   OrderStatus,
-} from '@logistica/shared';
+} from '@logistics/shared';
 import { Observable } from 'rxjs';
 import { apiErrorMessage } from '../../core/api/api-error';
 import { OrdersApi } from '../../core/api/orders.api';
@@ -98,13 +98,13 @@ export class OrderDetailPage {
         id: 'pickup',
         position: order.pickup.location,
         color: '#0f172a',
-        label: `Retiro · ${order.pickup.address}`,
+        label: `Pickup · ${order.pickup.address}`,
       },
       {
         id: 'dropoff',
         position: order.dropoff.location,
         color: statusColor(order.status),
-        label: `Entrega · ${order.dropoff.address}`,
+        label: `Drop-off · ${order.dropoff.address}`,
       },
     ];
     const driver = this.assignedDriver();
@@ -143,7 +143,7 @@ export class OrderDetailPage {
     if (!order || !driverId) {
       return;
     }
-    this.run(this.api.assign(order.id, driverId), 'Pedido asignado.');
+    this.run(this.api.assign(order.id, driverId), 'Order assigned.');
   }
 
   protected changeStatus(status: OrderStatus): void {
@@ -153,15 +153,13 @@ export class OrderDetailPage {
     }
     if (
       status === OrderStatus.Cancelled &&
-      !confirm(
-        `¿Cancelar el pedido ${order.code}? Esta acción no se puede deshacer.`,
-      )
+      !confirm(`Cancel order ${order.code}? This cannot be undone.`)
     ) {
       return;
     }
     this.run(
       this.api.updateStatus(order.id, status),
-      `Estado actualizado a ${ORDER_STATUS_LABELS[status]}.`,
+      `Status updated to ${ORDER_STATUS_LABELS[status]}.`,
     );
   }
 

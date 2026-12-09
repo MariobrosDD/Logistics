@@ -12,7 +12,7 @@ describe('AppService', () => {
     service = app.get<AppService>(AppService);
   });
 
-  it('devuelve estado ok', () => {
+  it('returns status ok', () => {
     expect(service.getHealth()).toEqual({ status: 'ok' });
   });
 });

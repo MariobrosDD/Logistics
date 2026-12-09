@@ -16,8 +16,8 @@ import { AuthService } from '../../core/auth/auth.service';
       <form class="card" [formGroup]="form" (ngSubmit)="submit()">
         <div class="heading">
           <span class="mark">L</span>
-          <h1>Ingresar al panel</h1>
-          <p>Gestiona pedidos y repartidores de tu organización.</p>
+          <h1>Log in to the panel</h1>
+          <p>Manage your organization's orders and drivers.</p>
         </div>
 
         <label class="field">
@@ -26,7 +26,7 @@ import { AuthService } from '../../core/auth/auth.service';
         </label>
 
         <label class="field">
-          <span>Contraseña</span>
+          <span>Password</span>
           <input
             type="password"
             formControlName="password"
@@ -43,7 +43,7 @@ import { AuthService } from '../../core/auth/auth.service';
           class="btn primary block"
           [disabled]="form.invalid || loading()"
         >
-          {{ loading() ? 'Ingresando…' : 'Ingresar' }}
+          {{ loading() ? 'Logging in…' : 'Log in' }}
         </button>
       </form>
     </section>
@@ -107,7 +107,7 @@ export class LoginPage {
     this.loading.set(true);
     this.error.set(null);
     this.auth.login(email, password).subscribe({
-      next: () => void this.router.navigate(['/pedidos']),
+      next: () => void this.router.navigate(['/orders']),
       error: (error: unknown) => {
         this.error.set(apiErrorMessage(error));
         this.loading.set(false);

@@ -1,4 +1,4 @@
-import { UserRole } from '@logistica/shared';
+import { UserRole } from '@logistics/shared';
 import { UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { DataSource } from 'typeorm';
@@ -9,7 +9,7 @@ import { AuthService } from './auth.service';
 
 const organization = {
   id: 'org-1',
-  name: 'Envíos Sur',
+  name: 'South Deliveries',
   slug: 'envios-sur-abc123',
 };
 
@@ -47,7 +47,7 @@ describe('AuthService', () => {
     );
   });
 
-  it('emite un token con usuario, organización y rol', async () => {
+  it('issues a token with user, organization and role', async () => {
     usersService.findByEmailWithPassword.mockResolvedValue(await buildUser());
 
     const result = await service.login({
@@ -65,7 +65,7 @@ describe('AuthService', () => {
     expect(result.user).not.toHaveProperty('passwordHash');
   });
 
-  it('rechaza una contraseña incorrecta', async () => {
+  it('rejects a wrong password', async () => {
     usersService.findByEmailWithPassword.mockResolvedValue(await buildUser());
 
     await expect(
@@ -73,15 +73,15 @@ describe('AuthService', () => {
     ).rejects.toBeInstanceOf(UnauthorizedException);
   });
 
-  it('rechaza un email inexistente con el mismo mensaje', async () => {
+  it('rejects an unknown email with the same message', async () => {
     usersService.findByEmailWithPassword.mockResolvedValue(null);
 
     await expect(
       service.login({ email: 'nadie@envios.test', password: 'secreto-seguro' }),
-    ).rejects.toThrow('Email o contraseña incorrectos');
+    ).rejects.toThrow('Incorrect email or password');
   });
 
-  it('rechaza un usuario desactivado', async () => {
+  it('rejects a deactivated user', async () => {
     usersService.findByEmailWithPassword.mockResolvedValue(
       await buildUser({ isActive: false }),
     );
