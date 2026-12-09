@@ -23,7 +23,7 @@ export class Driver extends BaseEntity {
   @JoinColumn({ name: 'organization_id' })
   organization: Organization;
 
-  @Column({ name: 'user_id', type: 'uuid', unique: true })
+  @Column({ name: 'user_id', type: 'uuid' })
   userId: string;
 
   @OneToOne(() => User, { onDelete: 'CASCADE' })

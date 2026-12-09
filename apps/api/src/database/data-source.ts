@@ -11,4 +11,5 @@ export default new DataSource({
   entities,
   migrations: [`${__dirname}/migrations/*.ts`],
   synchronize: false,
+  uuidExtension: 'pgcrypto',
 });

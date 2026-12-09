@@ -13,6 +13,7 @@ import { entities } from './entities';
         url: config.get('DATABASE_URL', { infer: true }),
         entities,
         synchronize: false,
+        uuidExtension: 'pgcrypto',
       }),
     }),
   ],
