@@ -50,6 +50,7 @@ export class MapComponent {
   readonly lines = input<MapLine[]>([]);
   readonly selectedId = input<string | null>(null);
   readonly autoFit = input(true);
+  readonly focus = input<GeoPoint | null>(null);
   readonly markerClick = output<string>();
   readonly mapClick = output<GeoPoint>();
 
@@ -77,6 +78,16 @@ export class MapComponent {
         this.mapClick.emit({ lat: event.latlng.lat, lng: event.latlng.lng }),
       );
       this.render();
+    });
+
+    effect(() => {
+      const focus = this.focus();
+      if (this.map && focus) {
+        this.map.setView(
+          [focus.lat, focus.lng],
+          Math.max(this.map.getZoom(), 15),
+        );
+      }
     });
 
     effect(() => {

@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import {
   NonNullableFormBuilder,
   ReactiveFormsModule,
@@ -7,7 +7,9 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { GeoPoint } from '@logistics/shared';
 import { apiErrorMessage } from '../../core/api/api-error';
+import { AddressSuggestion, GeocodingApi } from '../../core/api/geocoding.api';
 import { OrdersApi } from '../../core/api/orders.api';
+import { AddressFieldComponent } from '../../shared/address-field/address-field.component';
 import {
   MapComponent,
   MapLine,
@@ -36,13 +38,20 @@ const DROPOFF_COLOR = '#ffffff';
 
 @Component({
   selector: 'panel-order-create-page',
-  imports: [ReactiveFormsModule, RouterLink, MapComponent],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    MapComponent,
+    AddressFieldComponent,
+  ],
   templateUrl: './order-create.page.html',
   styleUrl: './order-create.page.scss',
 })
 export class OrderCreatePage {
   private readonly api = inject(OrdersApi);
   private readonly router = inject(Router);
+  private readonly geocoding = inject(GeocodingApi);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly lastPickup = readLastPickup();
 
   protected readonly target = signal<Target>(
@@ -52,6 +61,7 @@ export class OrderCreatePage {
     this.lastPickup?.location ?? null,
   );
   protected readonly dropoff = signal<GeoPoint | null>(null);
+  protected readonly focus = signal<GeoPoint | null>(null);
   protected readonly saving = signal(false);
   protected readonly error = signal<string | null>(null);
 
@@ -105,7 +115,23 @@ export class OrderCreatePage {
   );
 
   protected placePoint(point: GeoPoint): void {
-    if (this.target() === 'pickup') {
+    const target = this.target();
+    this.setPoint(target, point);
+    this.geocoding.reverse(point).subscribe((place) => {
+      const current = target === 'pickup' ? this.pickup() : this.dropoff();
+      if (place && current === point) {
+        this.addressControl(target).setValue(place.address);
+      }
+    });
+  }
+
+  protected pickAddress(target: Target, place: AddressSuggestion): void {
+    this.setPoint(target, place.location);
+    this.focus.set(place.location);
+  }
+
+  private setPoint(target: Target, point: GeoPoint): void {
+    if (target === 'pickup') {
       this.pickup.set(point);
       if (!this.dropoff()) {
         this.target.set('dropoff');
@@ -115,11 +141,23 @@ export class OrderCreatePage {
     }
   }
 
+  private addressControl(target: Target) {
+    return target === 'pickup'
+      ? this.form.controls.pickupAddress
+      : this.form.controls.dropoffAddress;
+  }
+
   protected submit(): void {
     const pickup = this.pickup();
     const dropoff = this.dropoff();
     this.form.markAllAsTouched();
-    if (this.form.invalid || !pickup || !dropoff || this.saving()) {
+    if (this.form.invalid) {
+      this.host.nativeElement
+        .querySelector<HTMLElement>('input.ng-invalid, textarea.ng-invalid')
+        ?.focus();
+      return;
+    }
+    if (!pickup || !dropoff || this.saving()) {
       return;
     }
     const value = this.form.getRawValue();

@@ -40,7 +40,15 @@
           <small>{{ pickup() ? 'Point set' : 'Click on the map' }}</small>
         </span>
       </button>
-      <input formControlName="pickupAddress" placeholder="Pickup address" />
+      <panel-address-field
+        [control]="form.controls.pickupAddress"
+        placeholder="Search the pickup address"
+        [near]="pickup() ?? dropoff()"
+        (picked)="pickAddress('pickup', $event)"
+      />
+      @if (invalid('pickupAddress')) {
+      <small class="hint">Enter the pickup address.</small>
+      }
     </div>
     <div class="place" [class.active]="target() === 'dropoff'">
       <button type="button" class="pick" (click)="target.set('dropoff')">
@@ -50,7 +58,15 @@
           <small>{{ dropoff() ? 'Point set' : 'Click on the map' }}</small>
         </span>
       </button>
-      <input formControlName="dropoffAddress" placeholder="Drop-off address" />
+      <panel-address-field
+        [control]="form.controls.dropoffAddress"
+        placeholder="Search the drop-off address"
+        [near]="pickup() ?? dropoff()"
+        (picked)="pickAddress('dropoff', $event)"
+      />
+      @if (invalid('dropoffAddress')) {
+      <small class="hint">Enter the drop-off address.</small>
+      }
     </div>
 
     <label class="field">
@@ -81,6 +97,7 @@
       [markers]="markers()"
       [lines]="lines()"
       [autoFit]="false"
+      [focus]="focus()"
       (mapClick)="placePoint($event)"
       style="--map-cursor: crosshair"
     />
