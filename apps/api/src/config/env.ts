@@ -1,0 +1,22 @@
+export interface Env {
+  PORT: number;
+  DATABASE_URL: string;
+  JWT_SECRET: string;
+  JWT_EXPIRES_IN_SECONDS: number;
+}
+
+const required = ['DATABASE_URL', 'JWT_SECRET'] as const;
+
+export const validateEnv = (config: Record<string, unknown>): Env => {
+  const missing = required.filter((key) => !config[key]);
+  if (missing.length > 0) {
+    throw new Error(`Faltan variables de entorno: ${missing.join(', ')}`);
+  }
+
+  return {
+    PORT: Number(config.PORT ?? 3000),
+    DATABASE_URL: String(config.DATABASE_URL),
+    JWT_SECRET: String(config.JWT_SECRET),
+    JWT_EXPIRES_IN_SECONDS: Number(config.JWT_EXPIRES_IN_SECONDS ?? 86400),
+  };
+};
