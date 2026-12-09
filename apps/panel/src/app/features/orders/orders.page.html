@@ -1,0 +1,114 @@
+<div class="page-header">
+  <div>
+    <h1>Pedidos</h1>
+    <p>
+      @if (result(); as r) { {{ r.total }} {{ r.total === 1 ? 'pedido' :
+      'pedidos' }} } @else { Cargando… }
+    </p>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn" (click)="load()" [disabled]="loading()">
+      Actualizar
+    </button>
+    <a class="btn primary" routerLink="/pedidos/nuevo">Nuevo pedido</a>
+  </div>
+</div>
+
+<div class="tabs" role="tablist">
+  @for (filter of filters; track filter.label) {
+  <button
+    type="button"
+    role="tab"
+    [class.active]="status() === filter.status"
+    [attr.aria-selected]="status() === filter.status"
+    (click)="selectStatus(filter.status)"
+  >
+    {{ filter.label }}
+  </button>
+  }
+</div>
+
+@if (error()) {
+<p class="alert" role="alert">{{ error() }}</p>
+}
+
+<div class="layout">
+  <section class="card list" [class.loading]="loading()">
+    @if (result(); as r) { @if (r.items.length === 0) {
+    <p class="empty">No hay pedidos con este filtro.</p>
+    } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Destinatario</th>
+          <th>Entrega</th>
+          <th>Estado</th>
+          <th>Repartidor</th>
+          <th>Creado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of r.items; track order.id) {
+        <tr
+          (click)="open(order.id)"
+          (mouseenter)="hovered.set(order.id)"
+          (mouseleave)="hovered.set(null)"
+          [class.highlight]="hovered() === order.id"
+        >
+          <td class="code">
+            <a [routerLink]="['/pedidos', order.id]">{{ order.code }}</a>
+          </td>
+          <td>{{ order.recipientName }}</td>
+          <td class="address">{{ order.dropoff.address }}</td>
+          <td><panel-status-badge [status]="order.status" /></td>
+          <td>
+            @if (order.driver) { {{ order.driver.fullName }} } @else {
+            <span class="muted">Sin asignar</span>
+            }
+          </td>
+          <td class="muted">{{ order.createdAt | timeAgo }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+
+    @if (totalPages() > 1) {
+    <div class="pagination">
+      <button
+        type="button"
+        class="btn"
+        [disabled]="page() === 1 || loading()"
+        (click)="goToPage(page() - 1)"
+      >
+        Anterior
+      </button>
+      <span>Página {{ page() }} de {{ totalPages() }}</span>
+      <button
+        type="button"
+        class="btn"
+        [disabled]="page() === totalPages() || loading()"
+        (click)="goToPage(page() + 1)"
+      >
+        Siguiente
+      </button>
+    </div>
+    } } } @else if (loading()) {
+    <p class="empty">Cargando pedidos…</p>
+    }
+  </section>
+
+  <section class="card map-card">
+    <panel-map
+      [markers]="markers()"
+      [selectedId]="hovered()"
+      (markerClick)="open($event)"
+    />
+    <div class="legend">
+      <span><i class="dot vehicle"></i>Repartidor</span>
+      <span><i class="dot" style="background: #64748b"></i>Sin asignar</span>
+      <span><i class="dot" style="background: #7c3aed"></i>En camino</span>
+      <span><i class="dot" style="background: #16a34a"></i>Entregado</span>
+    </div>
+  </section>
+</div>

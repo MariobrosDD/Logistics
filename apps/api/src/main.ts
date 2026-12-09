@@ -30,7 +30,9 @@ async function bootstrap() {
       transform: true,
     }),
   );
-  const port = app.get(ConfigService<Env, true>).get('PORT', { infer: true });
+  const port = app
+    .get(ConfigService<Env, true>)
+    .get('API_PORT', { infer: true });
   await app.listen(port);
   await signalReady(app.getHttpServer());
   Logger.log(`API disponible en http://localhost:${port}/${globalPrefix}`);

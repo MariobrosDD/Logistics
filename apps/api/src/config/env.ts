@@ -1,5 +1,5 @@
 export interface Env {
-  PORT: number;
+  API_PORT: number;
   DATABASE_URL: string;
   JWT_SECRET: string;
   JWT_EXPIRES_IN_SECONDS: number;
@@ -14,7 +14,7 @@ export const validateEnv = (config: Record<string, unknown>): Env => {
   }
 
   return {
-    PORT: Number(config.PORT ?? 3000),
+    API_PORT: Number(config.API_PORT ?? 3000),
     DATABASE_URL: String(config.DATABASE_URL),
     JWT_SECRET: String(config.JWT_SECRET),
     JWT_EXPIRES_IN_SECONDS: Number(config.JWT_EXPIRES_IN_SECONDS ?? 86400),

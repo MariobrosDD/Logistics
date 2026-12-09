@@ -9,7 +9,8 @@
     "migration:generate": "npm run typeorm -- migration:generate -d apps/api/src/database/data-source.ts",
     "migration:create": "npm run typeorm -- migration:create",
     "migration:run": "npm run typeorm -- migration:run -d apps/api/src/database/data-source.ts",
-    "migration:revert": "npm run typeorm -- migration:revert -d apps/api/src/database/data-source.ts"
+    "migration:revert": "npm run typeorm -- migration:revert -d apps/api/src/database/data-source.ts",
+    "db:seed": "cross-env TS_NODE_BASEURL=../.. TS_NODE_PROJECT=apps/api/tsconfig.app.json TS_NODE_TRANSPILE_ONLY=true node -r ts-node/register -r tsconfig-paths/register apps/api/src/database/seed.ts"
   },
   "private": true,
   "dependencies": {
@@ -29,6 +30,7 @@
     "bcryptjs": "^3.0.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
+    "leaflet": "^1.9.4",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.0",
     "rxjs": "^7.8.0",
@@ -61,6 +63,7 @@
     "@schematics/angular": "~22.2.0",
     "@swc/helpers": "~0.5.18",
     "@types/jest": "~30.0.0",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^22.0.0",
     "@types/pg": "^8.23.1",
     "@typescript-eslint/utils": "^8.58.0",

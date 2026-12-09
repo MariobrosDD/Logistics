@@ -1,0 +1,128 @@
+<div class="page-header">
+  <div>
+    @if (order(); as o) {
+    <h1>
+      <span class="code">{{ o.code }}</span>
+      <panel-status-badge [status]="o.status" />
+    </h1>
+    <p>Creado {{ o.createdAt | timeAgo }}</p>
+    } @else {
+    <h1>Pedido</h1>
+    <p>{{ loading() ? 'Cargando…' : '' }}</p>
+    }
+  </div>
+  <a class="btn" routerLink="/pedidos">Volver a pedidos</a>
+</div>
+
+@if (error()) {
+<p class="alert" role="alert">{{ error() }}</p>
+} @if (notice()) {
+<p class="notice" role="status">{{ notice() }}</p>
+} @if (order(); as o) {
+<div class="layout">
+  <div class="column">
+    <section class="card block">
+      <h2>Entrega</h2>
+      <dl>
+        <dt>Destinatario</dt>
+        <dd>{{ o.recipientName }}</dd>
+        <dt>Teléfono</dt>
+        <dd>
+          <a [href]="'tel:' + o.recipientPhone">{{ o.recipientPhone }}</a>
+        </dd>
+        <dt>Retiro</dt>
+        <dd>{{ o.pickup.address }}</dd>
+        <dt>Entrega</dt>
+        <dd>{{ o.dropoff.address }}</dd>
+        @if (o.instructions) {
+        <dt>Instrucciones</dt>
+        <dd>{{ o.instructions }}</dd>
+        } @if (o.deliveredAt) {
+        <dt>Entregado</dt>
+        <dd>{{ o.deliveredAt | dateTime }}</dd>
+        }
+      </dl>
+    </section>
+
+    <section class="card block">
+      <h2>Repartidor</h2>
+      @if (o.driver) {
+      <div class="driver">
+        <span class="avatar">{{ o.driver.fullName.charAt(0) }}</span>
+        <div>
+          <strong>{{ o.driver.fullName }}</strong>
+          <small class="muted">
+            {{ vehicleLabels[o.driver.vehicleType] }} @if (o.assignedAt) { ·
+            asignado {{ o.assignedAt | timeAgo }} }
+          </small>
+        </div>
+      </div>
+      } @else {
+      <p class="muted">Todavía no tiene repartidor.</p>
+      } @if (assignable()) {
+      <div class="assign">
+        <select
+          [ngModel]="selectedDriver()"
+          (ngModelChange)="selectedDriver.set($event)"
+          aria-label="Repartidor"
+        >
+          <option value="" disabled>Elegir repartidor…</option>
+          @for (driver of drivers(); track driver.id) {
+          <option [value]="driver.id">
+            {{ driver.fullName }} · {{ vehicleLabels[driver.vehicleType] }} · {{
+            activeLabel(driver.activeOrders) }}
+          </option>
+          }
+        </select>
+        <button
+          type="button"
+          class="btn primary"
+          [disabled]="busy() || !selectedDriver() || selectedDriver() === o.driver?.id"
+          (click)="assign()"
+        >
+          {{ o.driver ? 'Reasignar' : 'Asignar' }}
+        </button>
+      </div>
+      }
+    </section>
+
+    @if (actions().length) {
+    <section class="card block">
+      <h2>Acciones</h2>
+      <div class="actions">
+        @for (action of actions(); track action.status) {
+        <button
+          type="button"
+          class="btn"
+          [class.danger]="action.danger"
+          [disabled]="busy()"
+          (click)="changeStatus(action.status)"
+        >
+          {{ action.label }}
+        </button>
+        }
+      </div>
+    </section>
+    }
+
+    <section class="card block">
+      <h2>Historial</h2>
+      <ol class="timeline">
+        @for (event of o.events; track event.id) {
+        <li>
+          <span class="step">{{ statusLabels[event.status] }}</span>
+          <small class="muted">
+            {{ event.createdAt | dateTime }} @if (event.createdBy) { · {{
+            event.createdBy.fullName }} }
+          </small>
+        </li>
+        }
+      </ol>
+    </section>
+  </div>
+
+  <section class="card map-card">
+    <panel-map [markers]="markers()" [lines]="lines()" />
+  </section>
+</div>
+}

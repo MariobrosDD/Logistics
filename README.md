@@ -24,39 +24,24 @@ npm install
 cp .env.example .env
 npm run db:up
 npm run migration:run
-npx nx serve api
-npx nx serve panel
+npm run db:seed
+npx nx run-many -t serve -p api panel
 ```
 
-## Base de datos
+- API: http://localhost:3000/api
+- Panel: http://localhost:4200
 
-| Comando | Acción |
-|---|---|
-| `npm run db:up` | Levanta PostgreSQL + PostGIS y Redis |
-| `npm run db:down` | Detiene los contenedores |
-| `npm run migration:generate -- apps/api/src/database/migrations/Nombre` | Genera una migración a partir de los cambios en las entidades |
-| `npm run migration:run` | Aplica las migraciones pendientes |
-| `npm run migration:revert` | Revierte la última migración |
+### Datos de demostración
 
-## API
+`npm run db:seed` crea la organización **Logística Demo** con pedidos en distintos estados. Se puede repetir: borra y vuelve a crear solo esa organización. No funciona con `NODE_ENV=production`.
 
-| Método | Ruta | Acceso |
-|---|---|---|
-| `GET` | `/api/health` | Público |
-| `POST` | `/api/auth/register` | Público: crea la organización y su administrador |
-| `POST` | `/api/auth/login` | Público |
-| `GET` | `/api/auth/me` | Autenticado |
-| `GET` | `/api/users` | `ADMIN`, `OPERADOR` |
-| `POST` | `/api/users` | `ADMIN`: crea operadores y repartidores |
-| `GET` | `/api/drivers` | `ADMIN`, `OPERADOR`: repartidores con pedidos activos y última ubicación |
-| `POST` | `/api/orders` | `ADMIN`, `OPERADOR` |
-| `GET` | `/api/orders?status=&page=&limit=` | Todos: el repartidor ve solo sus pedidos |
-| `GET` | `/api/orders/:id` | Todos: detalle con historial |
-| `POST` | `/api/orders/:id/assign` | `ADMIN`, `OPERADOR`: asigna o reasigna antes del retiro |
-| `PATCH` | `/api/orders/:id/status` | Todos, según la máquina de estados |
-| `GET` | `/api/tracking/:token` | Público: seguimiento sin datos personales |
+| Rol           | Email                                                 | Contraseña            |
+| ------------- | ----------------------------------------------------- | --------------------- |
+| Administrador | `admin@demo.test`                                     | `demo-admin-123`      |
+| Operador      | `operador@demo.test`                                  | `demo-operador-123`   |
+| Repartidores  | `rita@demo.test`, `luis@demo.test`, `carla@demo.test` | `demo-repartidor-123` |
 
-Las rutas son privadas por defecto y requieren el encabezado `Authorization: Bearer <token>`.
+Estas cuentas son solo para desarrollo local.
 
 ## Comandos útiles
 

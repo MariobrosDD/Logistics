@@ -1,0 +1,143 @@
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+
+  button {
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+
+    &.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+  }
+}
+
+.alert {
+  margin-bottom: 1rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.list {
+  overflow-x: auto;
+  transition: opacity 0.15s;
+
+  &.loading {
+    opacity: 0.6;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+tbody tr {
+  cursor: pointer;
+
+  &.highlight,
+  &:hover {
+    background: #f8fafc;
+  }
+}
+
+.code a {
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.address {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  color: var(--muted);
+}
+
+.map-card {
+  position: sticky;
+  top: 1rem;
+  padding: 0.5rem;
+
+  panel-map {
+    height: 520px;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  padding: 0.6rem 0.5rem 0.2rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--border);
+
+  &.vehicle {
+    background: #facc15;
+    border-color: #0f172a;
+  }
+}

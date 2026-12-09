@@ -1,0 +1,92 @@
+<div class="page-header">
+  <div>
+    <h1>Nuevo pedido</h1>
+    <p>Completa los datos y marca los puntos de retiro y entrega en el mapa.</p>
+  </div>
+  <a class="btn" routerLink="/pedidos">Volver</a>
+</div>
+
+<form class="layout" [formGroup]="form" (ngSubmit)="submit()">
+  <section class="card form">
+    <h2>Destinatario</h2>
+    <label class="field">
+      <span>Nombre</span>
+      <input formControlName="recipientName" />
+      @if (invalid('recipientName')) {
+      <small class="hint">Ingresa el nombre del destinatario.</small>
+      }
+    </label>
+    <label class="field">
+      <span>Teléfono</span>
+      <input formControlName="recipientPhone" placeholder="+54 11 5555-0000" />
+      @if (invalid('recipientPhone')) {
+      <small class="hint">Ingresa un teléfono válido.</small>
+      }
+    </label>
+
+    <h2>Recorrido</h2>
+    <div class="place" [class.active]="target() === 'pickup'">
+      <button type="button" class="pick" (click)="target.set('pickup')">
+        <i class="pin pickup"></i>
+        <span>
+          <strong>Retiro</strong>
+          <small
+            >{{ pickup() ? 'Punto marcado' : 'Haz clic en el mapa' }}</small
+          >
+        </span>
+      </button>
+      <input
+        formControlName="pickupAddress"
+        placeholder="Dirección de retiro"
+      />
+    </div>
+    <div class="place" [class.active]="target() === 'dropoff'">
+      <button type="button" class="pick" (click)="target.set('dropoff')">
+        <i class="pin dropoff"></i>
+        <span>
+          <strong>Entrega</strong>
+          <small
+            >{{ dropoff() ? 'Punto marcado' : 'Haz clic en el mapa' }}</small
+          >
+        </span>
+      </button>
+      <input
+        formControlName="dropoffAddress"
+        placeholder="Dirección de entrega"
+      />
+    </div>
+
+    <label class="field">
+      <span>Instrucciones (opcional)</span>
+      <textarea
+        formControlName="instructions"
+        placeholder="Ej.: tocar timbre 3B"
+      ></textarea>
+    </label>
+
+    @if (error()) {
+    <p class="alert" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" class="btn primary block" [disabled]="!canSubmit()">
+      {{ saving() ? 'Creando…' : 'Crear pedido' }}
+    </button>
+  </section>
+
+  <section class="card map-card">
+    <div class="map-hint">
+      Marcando:
+      <strong
+        >{{ target() === 'pickup' ? 'punto de retiro' : 'punto de entrega'
+        }}</strong
+      >
+    </div>
+    <panel-map
+      [markers]="markers()"
+      [lines]="lines()"
+      [autoFit]="false"
+      (mapClick)="placePoint($event)"
+      style="--map-cursor: crosshair"
+    />
+  </section>
+</form>
