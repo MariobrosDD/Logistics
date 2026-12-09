@@ -48,6 +48,13 @@ npx nx serve panel
 | `GET` | `/api/auth/me` | Autenticado |
 | `GET` | `/api/users` | `ADMIN`, `OPERADOR` |
 | `POST` | `/api/users` | `ADMIN`: crea operadores y repartidores |
+| `GET` | `/api/drivers` | `ADMIN`, `OPERADOR`: repartidores con pedidos activos y última ubicación |
+| `POST` | `/api/orders` | `ADMIN`, `OPERADOR` |
+| `GET` | `/api/orders?status=&page=&limit=` | Todos: el repartidor ve solo sus pedidos |
+| `GET` | `/api/orders/:id` | Todos: detalle con historial |
+| `POST` | `/api/orders/:id/assign` | `ADMIN`, `OPERADOR`: asigna o reasigna antes del retiro |
+| `PATCH` | `/api/orders/:id/status` | Todos, según la máquina de estados |
+| `GET` | `/api/tracking/:token` | Público: seguimiento sin datos personales |
 
 Las rutas son privadas por defecto y requieren el encabezado `Authorization: Bearer <token>`.
 
@@ -63,3 +70,8 @@ npx nx graph
 ## Estados de un pedido
 
 `CREADO → ASIGNADO → RETIRADO → EN_CAMINO → ENTREGADO`, con salida a `FALLIDO` o `CANCELADO`.
+
+- La asignación se hace con `/assign` y solo antes del retiro.
+- El repartidor avanza `RETIRADO`, `EN_CAMINO`, `ENTREGADO` o `FALLIDO` en sus propios pedidos.
+- Administradores y operadores pueden cancelar cualquier pedido que no esté finalizado.
+- Las reglas están en `libs/shared` y las comparten la API y las apps.
