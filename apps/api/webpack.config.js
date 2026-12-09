@@ -20,6 +20,16 @@ module.exports = {
       outputHashing: 'none',
       generatePackageJson: true,
       sourceMap: true,
+      transformers: [
+        {
+          name: '@nestjs/swagger/plugin',
+          options: {
+            dtoFileNameSuffix: ['.dto.ts', '.query.ts', '.response.ts'],
+            classValidatorShim: true,
+            introspectComments: false,
+          },
+        },
+      ],
     }),
   ],
 };

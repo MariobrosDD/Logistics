@@ -30,6 +30,15 @@ npx nx run-many -t serve -p api panel
 
 - API: http://localhost:3000/api
 - Panel: http://localhost:4200
+- Documentación de la API: http://localhost:3000/docs
+
+### Documentación de la API
+
+La especificación OpenAPI se genera sola a partir de los controladores y DTOs, y se muestra con Scalar. Desde ahí se pueden probar las rutas: primero `POST /api/auth/login`, después se pega el `accessToken` en la sección de autenticación.
+
+El documento en JSON está en http://localhost:3000/docs/openapi.json. Sirve para importarlo en otras herramientas o para generar clientes.
+
+Está activa salvo con `NODE_ENV=production`. La variable `API_DOCS` (`true` o `false`) permite forzarla en cualquier entorno.
 
 ### Datos de demostración
 

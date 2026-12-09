@@ -3,6 +3,7 @@ export interface Env {
   DATABASE_URL: string;
   JWT_SECRET: string;
   JWT_EXPIRES_IN_SECONDS: number;
+  API_DOCS: boolean;
 }
 
 const required = ['DATABASE_URL', 'JWT_SECRET'] as const;
@@ -18,5 +19,9 @@ export const validateEnv = (config: Record<string, unknown>): Env => {
     DATABASE_URL: String(config.DATABASE_URL),
     JWT_SECRET: String(config.JWT_SECRET),
     JWT_EXPIRES_IN_SECONDS: Number(config.JWT_EXPIRES_IN_SECONDS ?? 86400),
+    API_DOCS:
+      config.API_DOCS === undefined
+        ? config.NODE_ENV !== 'production'
+        : String(config.API_DOCS) === 'true',
   };
 };
