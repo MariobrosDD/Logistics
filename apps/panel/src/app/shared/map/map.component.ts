@@ -58,6 +58,7 @@ export class MapComponent {
   private map: L.Map | null = null;
   private readonly layer = L.featureGroup();
   private fittedKey = '';
+  private resize?: ResizeObserver;
 
   constructor() {
     afterNextRender(() => {
@@ -70,6 +71,8 @@ export class MapComponent {
         attribution: '&copy; OpenStreetMap',
       }).addTo(this.map);
       this.layer.addTo(this.map);
+      this.resize = new ResizeObserver(() => this.map?.invalidateSize());
+      this.resize.observe(this.container().nativeElement);
       this.map.on('click', (event: L.LeafletMouseEvent) =>
         this.mapClick.emit({ lat: event.latlng.lat, lng: event.latlng.lng }),
       );
@@ -83,7 +86,10 @@ export class MapComponent {
       this.render();
     });
 
-    inject(DestroyRef).onDestroy(() => this.map?.remove());
+    inject(DestroyRef).onDestroy(() => {
+      this.resize?.disconnect();
+      this.map?.remove();
+    });
   }
 
   private render(): void {
@@ -97,7 +103,7 @@ export class MapComponent {
           [line.from.lat, line.from.lng],
           [line.to.lat, line.to.lng],
         ],
-        { color: line.color, weight: 3, dashArray: '6 6', opacity: 0.8 },
+        { color: line.color, weight: 2, dashArray: '4 6', opacity: 1 },
       ).addTo(this.layer);
     }
     for (const marker of this.markers()) {
@@ -105,8 +111,8 @@ export class MapComponent {
       const vehicle = marker.kind === 'vehicle';
       L.circleMarker([marker.position.lat, marker.position.lng], {
         radius: selected ? 11 : vehicle ? 8 : 7,
-        color: vehicle ? '#0f172a' : '#ffffff',
-        weight: vehicle ? 3 : 2,
+        color: '#000000',
+        weight: vehicle ? 3.5 : 1.5,
         fillColor: marker.color,
         fillOpacity: 0.95,
       })

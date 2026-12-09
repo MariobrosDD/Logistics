@@ -64,7 +64,7 @@ export class OrdersPage {
             {
               id: `driver-${driver.id}`,
               position: driver.lastLocation,
-              color: '#facc15',
+              color: '#ffffff',
               label: `${driver.fullName} · ${activeOrdersLabel(driver.activeOrders)}`,
               kind: 'vehicle' as const,
             },

@@ -1,55 +1,52 @@
 :host {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .topbar {
   display: flex;
   align-items: center;
-  gap: 2rem;
-  padding: 0 1.5rem;
-  height: 60px;
+  gap: 2.5rem;
+  padding: 0 2rem;
+  height: 64px;
+  flex: none;
   background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--black);
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  font-size: 13px;
   font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--text);
+  letter-spacing: 0.24em;
+  color: var(--black);
   text-decoration: none;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--primary);
-  color: #fff;
 }
 
 nav {
   display: flex;
-  gap: 0.25rem;
+  align-self: stretch;
+  gap: 1.5rem;
   flex: 1;
 
   a {
-    padding: 0.45rem 0.8rem;
-    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
     color: var(--muted);
     text-decoration: none;
     font-weight: 500;
 
-    &.active,
     &:hover {
-      background: var(--primary-soft);
-      color: var(--primary);
+      color: var(--black);
+    }
+
+    &.active {
+      border-bottom-color: var(--black);
+      color: var(--black);
+      font-weight: 600;
     }
   }
 }
@@ -64,7 +61,11 @@ nav {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  line-height: 1.2;
+  line-height: 1.25;
+
+  strong {
+    color: var(--black);
+  }
 
   span {
     color: var(--muted);
@@ -74,5 +75,34 @@ nav {
 
 .content {
   flex: 1;
-  padding: 1.5rem;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1.75rem 2rem 1.5rem;
+}
+
+@media (max-width: 900px) {
+  :host {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    gap: 1.25rem;
+    padding: 0 1rem;
+  }
+
+  .who {
+    display: none;
+  }
+
+  .content {
+    padding: 1.5rem 1rem;
+  }
 }

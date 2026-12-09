@@ -34,12 +34,12 @@ export const ORDER_STATUS_TONES: Record<OrderStatus, Tone> = {
 };
 
 export const TONE_COLORS: Record<Tone, string> = {
-  neutral: '#64748b',
-  info: '#2563eb',
-  warning: '#d97706',
-  progress: '#7c3aed',
-  success: '#16a34a',
-  danger: '#dc2626',
+  neutral: '#a3a3a3',
+  info: '#737373',
+  warning: '#262626',
+  progress: '#000000',
+  success: '#ffffff',
+  danger: '#e5e5e5',
 };
 
 export const STATUS_ACTION_LABELS: Partial<Record<OrderStatus, string>> = {

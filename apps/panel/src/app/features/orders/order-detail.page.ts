@@ -97,7 +97,7 @@ export class OrderDetailPage {
       {
         id: 'pickup',
         position: order.pickup.location,
-        color: '#0f172a',
+        color: '#000000',
         label: `Pickup · ${order.pickup.address}`,
       },
       {
@@ -112,7 +112,7 @@ export class OrderDetailPage {
       markers.push({
         id: 'driver',
         position: driver.lastLocation,
-        color: '#facc15',
+        color: '#ffffff',
         label: driver.fullName,
         kind: 'vehicle',
       });
@@ -127,7 +127,7 @@ export class OrderDetailPage {
           {
             from: order.pickup.location,
             to: order.dropoff.location,
-            color: '#94a3b8',
+            color: '#737373',
           },
         ]
       : [];

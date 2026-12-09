@@ -8,10 +8,7 @@ import { ROLE_LABELS } from '../core/order-status';
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
     <header class="topbar">
-      <a class="brand" routerLink="/orders">
-        <span class="brand-mark">L</span>
-        <span>Logistics</span>
-      </a>
+      <a class="brand" routerLink="/orders">LOGISTICS</a>
       <nav>
         <a routerLink="/orders" routerLinkActive="active">Orders</a>
       </nav>

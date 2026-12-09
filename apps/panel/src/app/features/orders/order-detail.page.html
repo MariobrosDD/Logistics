@@ -20,8 +20,8 @@
 <p class="notice" role="status">{{ notice() }}</p>
 } @if (order(); as o) {
 <div class="layout">
-  <div class="column">
-    <section class="card block">
+  <div class="column card">
+    <section class="block">
       <h2>Delivery</h2>
       <dl>
         <dt>Recipient</dt>
@@ -44,7 +44,7 @@
       </dl>
     </section>
 
-    <section class="card block">
+    <section class="block">
       <h2>Driver</h2>
       @if (o.driver) {
       <div class="driver">
@@ -87,7 +87,7 @@
     </section>
 
     @if (actions().length) {
-    <section class="card block">
+    <section class="block">
       <h2>Actions</h2>
       <div class="actions">
         @for (action of actions(); track action.status) {
@@ -105,7 +105,7 @@
     </section>
     }
 
-    <section class="card block">
+    <section class="block">
       <h2>History</h2>
       <ol class="timeline">
         @for (event of o.events; track event.id) {

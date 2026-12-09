@@ -37,41 +37,44 @@
     @if (result(); as r) { @if (r.items.length === 0) {
     <p class="empty">No orders match this filter.</p>
     } @else {
-    <table>
-      <thead>
-        <tr>
-          <th>Code</th>
-          <th>Recipient</th>
-          <th>Drop-off</th>
-          <th>Status</th>
-          <th>Driver</th>
-          <th>Created</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (order of r.items; track order.id) {
-        <tr
-          (click)="open(order.id)"
-          (mouseenter)="hovered.set(order.id)"
-          (mouseleave)="hovered.set(null)"
-          [class.highlight]="hovered() === order.id"
-        >
-          <td class="code">
-            <a [routerLink]="['/orders', order.id]">{{ order.code }}</a>
-          </td>
-          <td>{{ order.recipientName }}</td>
-          <td class="address">{{ order.dropoff.address }}</td>
-          <td><panel-status-badge [status]="order.status" /></td>
-          <td>
-            @if (order.driver) { {{ order.driver.fullName }} } @else {
-            <span class="muted">Unassigned</span>
-            }
-          </td>
-          <td class="muted">{{ order.createdAt | timeAgo }}</td>
-        </tr>
-        }
-      </tbody>
-    </table>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-code">Code</th>
+            <th>Recipient</th>
+            <th class="col-status">Status</th>
+            <th class="col-driver">Driver</th>
+            <th class="col-created">Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of r.items; track order.id) {
+          <tr
+            (click)="open(order.id)"
+            (mouseenter)="hovered.set(order.id)"
+            (mouseleave)="hovered.set(null)"
+            [class.highlight]="hovered() === order.id"
+          >
+            <td class="code">
+              <a [routerLink]="['/orders', order.id]">{{ order.code }}</a>
+            </td>
+            <td class="recipient">
+              <strong>{{ order.recipientName }}</strong>
+              <span>{{ order.dropoff.address }}</span>
+            </td>
+            <td><panel-status-badge [status]="order.status" /></td>
+            <td class="col-driver">
+              @if (order.driver) { {{ order.driver.fullName }} } @else {
+              <span class="muted">Unassigned</span>
+              }
+            </td>
+            <td class="muted col-created">{{ order.createdAt | timeAgo }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
 
     @if (totalPages() > 1) {
     <div class="pagination">
@@ -106,9 +109,9 @@
     />
     <div class="legend">
       <span><i class="dot vehicle"></i>Driver</span>
-      <span><i class="dot" style="background: #64748b"></i>Unassigned</span>
-      <span><i class="dot" style="background: #7c3aed"></i>On the way</span>
-      <span><i class="dot" style="background: #16a34a"></i>Delivered</span>
+      <span><i class="dot" style="background: #a3a3a3"></i>Unassigned</span>
+      <span><i class="dot" style="background: #000000"></i>On the way</span>
+      <span><i class="dot" style="background: #ffffff"></i>Delivered</span>
     </div>
   </section>
 </div>

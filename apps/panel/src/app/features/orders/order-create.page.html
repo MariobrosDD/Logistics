@@ -11,20 +11,25 @@
 <form class="layout" [formGroup]="form" (ngSubmit)="submit()">
   <section class="card form">
     <h2>Recipient</h2>
-    <label class="field">
-      <span>Name</span>
-      <input formControlName="recipientName" />
-      @if (invalid('recipientName')) {
-      <small class="hint">Enter the recipient's name.</small>
-      }
-    </label>
-    <label class="field">
-      <span>Phone</span>
-      <input formControlName="recipientPhone" placeholder="+54 11 5555-0000" />
-      @if (invalid('recipientPhone')) {
-      <small class="hint">Enter a valid phone number.</small>
-      }
-    </label>
+    <div class="row">
+      <label class="field">
+        <span>Name</span>
+        <input formControlName="recipientName" />
+        @if (invalid('recipientName')) {
+        <small class="hint">Enter the recipient's name.</small>
+        }
+      </label>
+      <label class="field">
+        <span>Phone</span>
+        <input
+          formControlName="recipientPhone"
+          placeholder="+54 11 5555-0000"
+        />
+        @if (invalid('recipientPhone')) {
+        <small class="hint">Enter a valid phone number.</small>
+        }
+      </label>
+    </div>
 
     <h2>Route</h2>
     <div class="place" [class.active]="target() === 'pickup'">

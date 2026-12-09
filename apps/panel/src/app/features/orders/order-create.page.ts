@@ -31,8 +31,8 @@ const readLastPickup = (): StoredPickup | null => {
   }
 };
 
-const PICKUP_COLOR = '#0f172a';
-const DROPOFF_COLOR = '#4f46e5';
+const PICKUP_COLOR = '#000000';
+const DROPOFF_COLOR = '#ffffff';
 
 @Component({
   selector: 'panel-order-create-page',
@@ -96,7 +96,7 @@ export class OrderCreatePage {
     const pickup = this.pickup();
     const dropoff = this.dropoff();
     return pickup && dropoff
-      ? [{ from: pickup, to: dropoff, color: DROPOFF_COLOR }]
+      ? [{ from: pickup, to: dropoff, color: PICKUP_COLOR }]
       : [];
   });
 
