@@ -1,0 +1,88 @@
+<tracking-top-bar [back]="true" />
+@if (view(); as v) {
+<main class="page" [attr.data-tone]="v.tone">
+  <section class="status">
+    <h1 aria-live="polite">{{ v.headline }}</h1>
+    @if (v.note) {
+    <p>{{ v.note }}</p>
+    } @if (problem() === 'offline') {
+    <p class="stale" role="status">
+      We can't refresh right now. This is the last update we got, at {{
+      clock(updatedAt()) }}.
+    </p>
+    } @else if (v.live) {
+    <p>Updated at {{ clock(updatedAt()) }}</p>
+    }
+  </section>
+
+  <section class="map" aria-label="Map">
+    <tracking-map
+      [destination]="v.order.dropoffLocation"
+      [driver]="v.position"
+      [vehicle]="v.order.driver?.vehicleType"
+    />
+  </section>
+
+  <ol class="steps" aria-label="Progress">
+    @for (stop of v.stops; track stop.status) {
+    <li
+      [attr.data-state]="stop.state"
+      [attr.aria-current]="stop.state === 'current' ? 'step' : null"
+    >
+      <span class="label">{{ stop.label }}</span>
+      @if (stop.at) {
+      <time [attr.datetime]="stop.at">{{ time(stop.at) }}</time>
+      }
+    </li>
+    }
+  </ol>
+
+  <section class="details">
+    <h2>Delivery details</h2>
+    <dl>
+      <div>
+        <dt>Address</dt>
+        <dd>{{ v.order.dropoffAddress }}</dd>
+      </div>
+      @if (v.order.driver; as driver) {
+      <div>
+        <dt>Driver</dt>
+        <dd>{{ driver.firstName }}, {{ v.vehicle }}</dd>
+      </div>
+      } @if (v.distance; as distance) {
+      <div>
+        <dt>Distance</dt>
+        <dd>{{ distance.value }} {{ distance.unit }} in a straight line</dd>
+      </div>
+      }
+      <div>
+        <dt>Order number</dt>
+        <dd>{{ v.order.code }}</dd>
+      </div>
+    </dl>
+  </section>
+</main>
+} @else {
+<main class="notice">
+  @switch (problem()) { @case ('missing') {
+  <div class="box">
+    <h1>We can't find this order</h1>
+    <p>
+      The link doesn't match any order. Check that you copied all of it, or ask
+      the sender for a new one.
+    </p>
+    <a class="button" routerLink="/">Enter another link</a>
+  </div>
+  } @case ('offline') {
+  <div class="box">
+    <h1>We can't load your order</h1>
+    <p>Check your connection. We'll keep trying.</p>
+    <button class="button" type="button" (click)="retry.next()">
+      Try again now
+    </button>
+  </div>
+  } @default {
+  <p class="loading" role="status">Loading your order…</p>
+  } }
+</main>
+}

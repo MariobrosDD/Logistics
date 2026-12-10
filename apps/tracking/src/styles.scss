@@ -1,0 +1,114 @@
+:root {
+  --ink: #15202b;
+  --ink-soft: #566370;
+  --line: #dde2e7;
+  --ground: #f5f7f8;
+  --accent: #1552c8;
+  --accent-dark: #0f3f9c;
+  --success: #14754f;
+  --danger: #b3261e;
+  --gutter: clamp(18px, 3vw, 40px);
+  --bar: 64px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--accent-dark);
+  }
+}
+
+.box {
+  width: 100%;
+  max-width: 560px;
+  margin: clamp(24px, 10vh, 96px) auto 0;
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.6) brightness(1.04);
+}
+
+.leaflet-marker-icon.pin {
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px rgb(21 32 43 / 40%);
+  color: #fff;
+
+  svg {
+    width: 58%;
+    height: 58%;
+  }
+}
+
+.pin-home {
+  background: var(--ink);
+}
+
+.pin-driver {
+  background: var(--accent);
+}
