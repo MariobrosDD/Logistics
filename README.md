@@ -25,12 +25,19 @@ cp .env.example .env
 npm run db:up
 npm run migration:run
 npm run db:seed
-npx nx run-many -t serve -p api panel
+npx nx run-many -t serve -p api panel tracking
 ```
 
 - API: http://localhost:3000/api
 - Panel: http://localhost:4200
+- Tracking: http://localhost:4202
 - API docs: http://localhost:3000/docs
+
+### Tracking links
+
+Each order has a public link for its recipient. Copy it from the order page in the panel.
+
+The address of the tracking app comes from the `tracking-url` meta tag in `apps/panel/src/index.html`. Change it to the public address before deploying the panel.
 
 ### API docs
 

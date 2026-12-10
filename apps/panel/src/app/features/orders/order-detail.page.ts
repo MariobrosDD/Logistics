@@ -33,6 +33,7 @@ import {
 } from '../../shared/map/map.component';
 import { DateTimePipe, TimeAgoPipe } from '../../shared/pipes/date-time.pipe';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { TrackingLinkComponent } from './tracking-link.component';
 
 @Component({
   selector: 'panel-order-detail-page',
@@ -41,6 +42,7 @@ import { StatusBadgeComponent } from '../../shared/status-badge.component';
     RouterLink,
     MapComponent,
     StatusBadgeComponent,
+    TrackingLinkComponent,
     DateTimePipe,
     TimeAgoPipe,
   ],
