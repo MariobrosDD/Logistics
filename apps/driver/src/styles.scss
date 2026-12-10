@@ -1,0 +1,101 @@
+:root {
+  --ink: #15202b;
+  --ink-soft: #52606d;
+  --line: #dde2e7;
+  --ground: #f5f7f8;
+  --accent: #1552c8;
+  --accent-dark: #0f3f9c;
+  --success: #14754f;
+  --danger: #b3261e;
+  --width: 640px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+h1,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 20px;
+  border: 1px solid #8b97a3;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--ground);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  &.primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: var(--accent-dark);
+    }
+  }
+
+  &.danger {
+    border-color: var(--danger);
+    background: var(--danger);
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: #8f1d17;
+    }
+  }
+}
+
+.alert {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fbe9e7;
+  color: #7d1812;
+}

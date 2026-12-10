@@ -6,7 +6,7 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { GeoPoint } from '@logistics/shared';
-import { apiErrorMessage } from '../../core/api/api-error';
+import { apiErrorMessage } from '@logistics/session';
 import { AddressSuggestion, GeocodingApi } from '../../core/api/geocoding.api';
 import { OrdersApi } from '../../core/api/orders.api';
 import { AddressFieldComponent } from '../../shared/address-field/address-field.component';

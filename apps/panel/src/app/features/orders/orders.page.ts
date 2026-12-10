@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { DriverView, OrderStatus, OrderView, Page } from '@logistics/shared';
 import { forkJoin } from 'rxjs';
-import { apiErrorMessage } from '../../core/api/api-error';
+import { apiErrorMessage } from '@logistics/session';
 import { OrdersApi } from '../../core/api/orders.api';
 import {
   activeOrdersLabel,

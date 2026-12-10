@@ -16,9 +16,8 @@ import {
   OrderStatus,
 } from '@logistics/shared';
 import { Observable } from 'rxjs';
-import { apiErrorMessage } from '../../core/api/api-error';
+import { apiErrorMessage, AuthService } from '@logistics/session';
 import { OrdersApi } from '../../core/api/orders.api';
-import { AuthService } from '../../core/auth/auth.service';
 import {
   activeOrdersLabel,
   ORDER_STATUS_LABELS,

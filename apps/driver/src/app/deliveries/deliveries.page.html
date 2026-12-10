@@ -1,0 +1,47 @@
+<header>
+  <span>{{ auth.user()?.fullName }}</span>
+  <button type="button" (click)="auth.logout()">Sign out</button>
+</header>
+
+<main>
+  <driver-location-switch />
+
+  <div class="views" role="group" aria-label="Deliveries">
+    <button
+      type="button"
+      [attr.aria-pressed]="!finished()"
+      (click)="show(false)"
+    >
+      To do
+    </button>
+    <button type="button" [attr.aria-pressed]="finished()" (click)="show(true)">
+      Finished
+    </button>
+  </div>
+
+  @if (error()) {
+  <p class="alert" role="alert">{{ error() }}</p>
+  } @if (orders(); as list) { @if (list.length) {
+  <ul>
+    @for (order of list; track order.id) {
+    <li>
+      <a [routerLink]="['/orders', order.id]">
+        <span class="status" [attr.data-status]="order.status">
+          {{ labels[order.status] }}
+        </span>
+        <strong>{{ place(order).place.address }}</strong>
+        <span class="who">{{ order.recipientName }}, {{ order.code }}</span>
+      </a>
+    </li>
+    }
+  </ul>
+  } @else if (finished()) {
+  <p class="empty">You haven't finished any deliveries yet.</p>
+  } @else {
+  <p class="empty">
+    No deliveries right now. New ones show up here on their own.
+  </p>
+  } } @else if (!error()) {
+  <p class="empty" role="status">Loading your deliveries…</p>
+  }
+</main>

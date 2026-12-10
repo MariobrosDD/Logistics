@@ -1,0 +1,9 @@
+{
+  "name": "session",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/session/src",
+  "projectType": "library",
+  "prefix": "session",
+  "tags": [],
+  "targets": {}
+}

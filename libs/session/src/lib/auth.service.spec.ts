@@ -8,7 +8,8 @@ import { provideRouter, Router } from '@angular/router';
 import { AuthResponse, UserRole } from '@logistics/shared';
 import { firstValueFrom } from 'rxjs';
 import { authInterceptor } from './auth.interceptor';
-import { AuthService, DriverAccountError } from './auth.service';
+import { AuthService, WrongRoleError } from './auth.service';
+import { SESSION_CONFIG } from './session-config';
 import { HttpClient } from '@angular/common/http';
 
 const futureToken = (): string => {
@@ -37,6 +38,14 @@ describe('AuthService', () => {
     localStorage.clear();
     TestBed.configureTestingModule({
       providers: [
+        {
+          provide: SESSION_CONFIG,
+          useValue: {
+            storageKey: 'test.session',
+            roles: [UserRole.Admin, UserRole.Operator],
+            wrongRoleMessage: 'Use the driver app.',
+          },
+        },
         provideRouter([]),
         provideHttpClient(withInterceptors([authInterceptor])),
         provideHttpClientTesting(),
@@ -57,11 +66,11 @@ describe('AuthService', () => {
     expect(localStorage.length).toBe(1);
   });
 
-  it('rejects driver accounts without storing a session', async () => {
+  it('rejects accounts with another role without storing a session', async () => {
     const login = firstValueFrom(auth.login('rita@demo.test', 'secret'));
     http.expectOne('/api/auth/login').flush(response(UserRole.Driver));
 
-    await expect(login).rejects.toBeInstanceOf(DriverAccountError);
+    await expect(login).rejects.toBeInstanceOf(WrongRoleError);
     expect(auth.isAuthenticated()).toBe(false);
     expect(localStorage.length).toBe(0);
   });

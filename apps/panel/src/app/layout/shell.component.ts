@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FooterComponent } from '@logistics/ui';
-import { AuthService } from '../core/auth/auth.service';
+import { AuthService } from '@logistics/session';
 import { ROLE_LABELS } from '../core/order-status';
 
 @Component({

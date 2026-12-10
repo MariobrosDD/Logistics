@@ -16,6 +16,7 @@
     "skipDefaultLibCheck": true,
     "strict": false,
     "paths": {
+      "@logistics/session": ["./libs/session/src/index.ts"],
       "@logistics/shared": ["./libs/shared/src/index.ts"],
       "@logistics/ui": ["./libs/ui/src/index.ts"]
     }

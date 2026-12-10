@@ -1,0 +1,111 @@
+<header>
+  <a routerLink="/orders">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        d="M10 3 5 8l5 5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    Deliveries
+  </a>
+</header>
+
+<main>
+  @if (error()) {
+  <p class="alert" role="alert">{{ error() }}</p>
+  } @if (view(); as v) {
+  <p class="status" role="status" [attr.data-status]="v.order.status">
+    {{ v.status }}
+  </p>
+  <p class="label">{{ v.next.label }}</p>
+  <h1>{{ v.next.place.address }}</h1>
+  @if (!v.closed) {
+  <div class="pair shortcuts">
+    <a class="button" [href]="v.directions" target="_blank" rel="noopener">
+      Directions
+    </a>
+    <a class="button" [href]="v.phone">Call {{ v.firstName }}</a>
+  </div>
+  } @if (v.order.instructions) {
+  <section class="instructions">
+    <p class="label">Instructions</p>
+    <p>{{ v.order.instructions }}</p>
+  </section>
+  }
+  <dl>
+    <div>
+      <dt>Recipient</dt>
+      <dd>{{ v.order.recipientName }}</dd>
+    </div>
+    <div>
+      <dt>Phone</dt>
+      <dd>{{ v.order.recipientPhone }}</dd>
+    </div>
+    <div>
+      <dt>Pickup</dt>
+      <dd>{{ v.order.pickup.address }}</dd>
+    </div>
+    <div>
+      <dt>Drop-off</dt>
+      <dd>{{ v.order.dropoff.address }}</dd>
+    </div>
+    <div>
+      <dt>Order</dt>
+      <dd>{{ v.order.code }}</dd>
+    </div>
+  </dl>
+  } @else if (!error()) {
+  <p role="status">Loading the delivery…</p>
+  }
+</main>
+
+@if (view(); as v) { @if (v.step || v.fail) {
+<div class="actions">
+  @if (asking(); as step) {
+  <p id="question">{{ step.confirm?.question }}</p>
+  <div class="pair">
+    <button
+      type="button"
+      class="button"
+      [disabled]="busy()"
+      (click)="asking.set(null)"
+    >
+      Go back
+    </button>
+    <button
+      type="button"
+      class="button"
+      [class.primary]="step !== v.fail"
+      [class.danger]="step === v.fail"
+      [disabled]="busy()"
+      aria-describedby="question"
+      (click)="send(step)"
+    >
+      {{ busy() ? 'Saving…' : step.confirm?.label }}
+    </button>
+  </div>
+  } @else { @if (v.step; as step) {
+  <button
+    type="button"
+    class="button primary"
+    [disabled]="busy()"
+    (click)="choose(step)"
+  >
+    {{ busy() ? 'Saving…' : step.label }}
+  </button>
+  } @if (v.fail; as fail) {
+  <button
+    type="button"
+    class="button plain"
+    [disabled]="busy()"
+    (click)="choose(fail)"
+  >
+    {{ fail.label }}
+  </button>
+  } }
+</div>
+} }

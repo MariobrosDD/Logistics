@@ -21,7 +21,11 @@
             "input": "apps/driver/public"
           }
         ],
-        "styles": ["apps/driver/src/styles.scss"]
+        "styles": [
+          "node_modules/@fontsource/libre-franklin/latin-400.css",
+          "node_modules/@fontsource/libre-franklin/latin-600.css",
+          "apps/driver/src/styles.scss"
+        ]
       },
       "configurations": {
         "production": {
@@ -60,6 +64,10 @@
         "development": {
           "buildTarget": "driver:build:development"
         }
+      },
+      "options": {
+        "proxyConfig": "apps/driver/proxy.conf.json",
+        "port": 4201
       }
     },
     "serve-static": {

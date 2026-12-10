@@ -1,23 +1,16 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthResponse, UserProfile, UserRole } from '@logistics/shared';
+import { AuthResponse, UserProfile } from '@logistics/shared';
 import { map, Observable, tap } from 'rxjs';
 import { isTokenExpired } from './jwt';
+import { SESSION_CONFIG } from './session-config';
 
-const STORAGE_KEY = 'logistics.panel.session';
+export class WrongRoleError extends Error {}
 
-export const PANEL_ROLES: UserRole[] = [UserRole.Admin, UserRole.Operator];
-
-export class DriverAccountError extends Error {
-  constructor() {
-    super('This is a driver account: log in from the driver app.');
-  }
-}
-
-const readStoredSession = (): AuthResponse | null => {
+const readStoredSession = (storageKey: string): AuthResponse | null => {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey);
     const session = raw ? (JSON.parse(raw) as AuthResponse) : null;
     return session && !isTokenExpired(session.accessToken) ? session : null;
   } catch {
@@ -29,20 +22,22 @@ const readStoredSession = (): AuthResponse | null => {
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
-  private readonly session = signal<AuthResponse | null>(readStoredSession());
+  private readonly config = inject(SESSION_CONFIG);
+  private readonly session = signal<AuthResponse | null>(
+    readStoredSession(this.config.storageKey),
+  );
 
   readonly user = computed(() => this.session()?.user ?? null);
   readonly token = computed(() => this.session()?.accessToken ?? null);
   readonly isAuthenticated = computed(() => this.session() !== null);
-  readonly isAdmin = computed(() => this.user()?.role === UserRole.Admin);
 
   login(email: string, password: string): Observable<UserProfile> {
     return this.http
       .post<AuthResponse>('/api/auth/login', { email, password })
       .pipe(
         tap((response) => {
-          if (!PANEL_ROLES.includes(response.user.role)) {
-            throw new DriverAccountError();
+          if (!this.config.roles.includes(response.user.role)) {
+            throw new WrongRoleError(this.config.wrongRoleMessage);
           }
           this.store(response);
         }),
@@ -58,9 +53,9 @@ export class AuthService {
   private store(session: AuthResponse | null): void {
     this.session.set(session);
     if (session) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+      localStorage.setItem(this.config.storageKey, JSON.stringify(session));
     } else {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(this.config.storageKey);
     }
   }
 }

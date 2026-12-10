@@ -1,10 +1,13 @@
-import { ACTIVE_ORDER_STATUSES, DriverView } from '@logistics/shared';
+import { ACTIVE_ORDER_STATUSES, DriverView, GeoPoint } from '@logistics/shared';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
+import { toPoint } from '../common/geo';
 import { Order } from '../orders/order.entity';
 import { Driver } from './driver.entity';
 import { toDriverView } from './driver-view';
+
+const NO_DRIVER_PROFILE = 'There is no driver profile for this user';
 
 @Injectable()
 export class DriversService {
@@ -31,9 +34,19 @@ export class DriversService {
       relations: { user: true },
     });
     if (!driver) {
-      throw new NotFoundException('There is no driver profile for this user');
+      throw new NotFoundException(NO_DRIVER_PROFILE);
     }
     return driver;
+  }
+
+  async updateLocation(userId: string, location: GeoPoint): Promise<void> {
+    const { affected } = await this.drivers.update(
+      { userId },
+      { lastLocation: toPoint(location), lastSeenAt: new Date() },
+    );
+    if (!affected) {
+      throw new NotFoundException(NO_DRIVER_PROFILE);
+    }
   }
 
   private async activeOrderCounts(

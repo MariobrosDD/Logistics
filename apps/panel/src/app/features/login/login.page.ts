@@ -6,8 +6,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { FooterComponent } from '@logistics/ui';
-import { apiErrorMessage } from '../../core/api/api-error';
-import { AuthService } from '../../core/auth/auth.service';
+import { apiErrorMessage, AuthService } from '@logistics/session';
 
 @Component({
   selector: 'panel-login-page',

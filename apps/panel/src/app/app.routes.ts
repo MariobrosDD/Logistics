@@ -1,5 +1,5 @@
 import { Route } from '@angular/router';
-import { authGuard, guestGuard } from './core/auth/auth.guards';
+import { authGuard, guestGuard } from '@logistics/session';
 import { ShellComponent } from './layout/shell.component';
 
 export const appRoutes: Route[] = [
