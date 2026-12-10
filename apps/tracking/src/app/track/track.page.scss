@@ -1,7 +1,7 @@
 :host {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  min-height: 100dvh;
 }
 
 .page {
@@ -54,7 +54,7 @@
   grid-area: map;
   position: sticky;
   top: 32px;
-  height: calc(100dvh - var(--bar) - 65px);
+  height: calc(100dvh - var(--bar) - var(--foot) - 65px);
   min-height: 420px;
   overflow: hidden;
   border: 1px solid var(--line);

@@ -5,12 +5,13 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router } from '@angular/router';
+import { FooterComponent } from '@logistics/ui';
 import { apiErrorMessage } from '../../core/api/api-error';
 import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   selector: 'panel-login-page',
-  imports: [ReactiveFormsModule],
+  imports: [FooterComponent, ReactiveFormsModule],
   template: `
     <div class="page">
       <header>LOGISTICS</header>
@@ -68,7 +69,7 @@ import { AuthService } from '../../core/auth/auth.service';
       </main>
 
       <footer>
-        <span>© {{ year }} Logistics</span>
+        <ui-footer role="presentation" />
         <span>Access is managed by your organization</span>
       </footer>
     </div>
@@ -249,11 +250,12 @@ import { AuthService } from '../../core/auth/auth.service';
     }
     footer {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 20px 0;
+      padding: 10px 0;
       border-top: 1px solid var(--black);
-      font-size: 12px;
+      font-size: 11px;
       color: var(--grey);
     }
     @media (max-width: 600px) {
@@ -265,7 +267,8 @@ import { AuthService } from '../../core/auth/auth.service';
       }
       footer {
         flex-direction: column;
-        gap: 4px;
+        align-items: flex-start;
+        gap: 6px;
       }
     }
   `,
@@ -274,7 +277,6 @@ export class LoginPage {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
-  protected readonly year = new Date().getFullYear();
   protected readonly loading = signal(false);
   protected readonly showPassword = signal(false);
   protected readonly error = signal<string | null>(null);

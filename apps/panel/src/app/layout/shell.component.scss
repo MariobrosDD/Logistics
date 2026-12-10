@@ -81,7 +81,15 @@ nav {
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 1.75rem 2rem 1.5rem;
+  padding: 1.75rem 2rem 1.25rem;
+}
+
+ui-footer {
+  flex: none;
+  height: 28px;
+  padding: 0 2rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
 }
 
 @media (max-width: 900px) {
@@ -104,5 +112,9 @@ nav {
 
   .content {
     padding: 1.5rem 1rem;
+  }
+
+  ui-footer {
+    padding: 0 1rem;
   }
 }

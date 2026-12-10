@@ -42,8 +42,8 @@ import { TopBarComponent } from '../core/top-bar.component';
   styles: `
     :host {
       display: flex;
+      flex: 1;
       flex-direction: column;
-      min-height: 100dvh;
     }
     main {
       flex: 1;

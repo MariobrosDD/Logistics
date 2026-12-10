@@ -11,11 +11,13 @@
     "target": "es2015",
     "module": "esnext",
     "lib": ["es2020", "dom"],
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "strict": false,
     "paths": {
-      "@logistics/shared": ["./libs/shared/src/index.ts"]
+      "@logistics/shared": ["./libs/shared/src/index.ts"],
+      "@logistics/ui": ["./libs/ui/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

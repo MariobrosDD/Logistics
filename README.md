@@ -11,6 +11,7 @@ Delivery management platform with real-time tracking.
 | `apps/driver`   | Driver app                        | Angular + Capacitor |
 | `apps/tracking` | Public order tracking             | Angular             |
 | `libs/shared`   | Shared types and enums            | TypeScript          |
+| `libs/ui`       | Logo and footer used by the apps  | Angular             |
 
 ## Requirements
 

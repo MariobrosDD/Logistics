@@ -1,11 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { FooterComponent } from '@logistics/ui';
 import { AuthService } from '../core/auth/auth.service';
 import { ROLE_LABELS } from '../core/order-status';
 
 @Component({
   selector: 'panel-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [FooterComponent, RouterOutlet, RouterLink, RouterLinkActive],
   template: `
     <header class="topbar">
       <a class="brand" routerLink="/orders">LOGISTICS</a>
@@ -27,6 +28,7 @@ import { ROLE_LABELS } from '../core/order-status';
     <main class="content">
       <router-outlet />
     </main>
+    <ui-footer />
   `,
   styleUrl: './shell.component.scss',
 })

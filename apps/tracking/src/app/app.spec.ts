@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { App } from './app';
 
 describe('App', () => {
-  it('renders the router outlet', async () => {
+  it('renders the pages and the footer', async () => {
     TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter([])],
@@ -13,5 +13,6 @@ describe('App', () => {
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('router-outlet'),
     ).not.toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Powered by MadeJade');
   });
 });
